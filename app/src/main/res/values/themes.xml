@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MyCash" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="CustomCalendar" parent="Theme.AppCompat">
+        <item name="colorAccent">#64B5F6</item> <!-- Красный для выбранной даты -->
+        <item name="colorPrimary">#4F5356</item> <!-- Синий для заголовка -->
+        <item name="android:textColorPrimary">#222223</item> <!-- Темно-синий текст -->
+        <item name="android:textColorSecondary">#2E2F2F</item> <!-- Серый для неактивных дат -->
+        <item name="android:focusedMonthDateColor">#F06292</item>
+    </style>
+
+    <style name="Theme.MyCash" parent="Base.Theme.MyCash" />
+</resources>

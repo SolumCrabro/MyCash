@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">МОИ ДЕНЬГИ</string>
+    <string name="menu_bar_home">Главная</string>
+    <string name="menu_bar_spisok">Список</string>
+    <string name="menu_bar_add">Внесение</string>
+    <string name="ChekOn">\u2714</string>
+    <string name="ChekOff">\u2716</string>
+    <string name="upArrow">\u21D1</string>
+    <string name="downArrow">\u21D3</string>
+
+
+</resources>

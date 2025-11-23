@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fo6"
+    tools:context=".MainActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_horizontal_30"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.93" />
+
+    <!-- Верхняя область — от верха до Guideline (30%) -->
+    <FrameLayout
+        android:id="@+id/top_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/material_on_surface_stroke"
+        app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_30"
+        app:layout_constraintTop_toTopOf="parent" >
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/textViewLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="45dp"
+                android:layout_marginEnd="32dp"
+                android:text="@string/app_name"
+                android:textColor="#4A6EB8"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/textViewMainProverka"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="16dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/textViewLogo">
+
+                <ImageView
+                    android:id="@+id/imageView3"
+                    android:layout_width="346dp"
+                    android:layout_height="221dp"
+                    android:layout_marginTop="62dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.484"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ostatok" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="50dp"
+                    android:background="@color/cardview_shadow_start_color"
+                    android:backgroundTint="@color/cardview_shadow_start_color"
+                    android:backgroundTintMode="add"
+                    android:padding="2dp"
+                    app:cardBackgroundColor="#6E5CC0"
+                    app:cardCornerRadius="10dp"
+                    app:cardPreventCornerOverlap="true"
+                    app:cardUseCompatPadding="true"
+                    app:contentPadding="2dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imageView3">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        app:cardBackgroundColor="#E4E5F8"
+                        app:cardCornerRadius="10dp">
+
+                        <TableLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="10dp"
+                            android:background="#E6E7FA"
+                            android:stretchColumns="*">
+
+                            <!-- Заголовок таблицы -->
+                            <TableRow
+                                android:layout_margin="8dp"
+                                android:background="#6D5BBE"
+                                android:padding="3dp">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="#F5F4FC"
+                                    android:gravity="center"
+                                    android:text="Месяц"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="0.2"
+                                    android:background="#F5F4FC"
+                                    android:gravity="center"
+                                    android:text="#"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1.5"
+                                    android:background="#F5F4FC"
+                                    android:gravity="center"
+                                    android:text="Остаток"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1.5"
+                                    android:background="#F5F4FC"
+                                    android:gravity="center"
+                                    android:text="Зарплата"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+                            </TableRow>
+
+                            <!-- Строки данных -->
+
+
+                            <TableRow
+                                android:id="@+id/tablAllMinus3"
+                                android:layout_margin="8dp"
+                                android:background="#F5F4FC">
+
+                                <TextView
+                                    android:id="@+id/tablMountMinus3"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="#F5F4FC"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablChekedMinus3"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="0.2
+    "
+                                    android:gravity="center"
+                                    android:textColor="@color/rowupp"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablOstatokMinus3"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablZarplataMinus3"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+                            </TableRow>
+
+                            <TableRow
+                                android:id="@+id/tablAllMinus2"
+                                android:layout_margin="8dp"
+                                android:background="#F5F4FC">
+
+                                <TextView
+                                    android:id="@+id/tablMountMinus2"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablChekedMinus2"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="0.2
+    "
+                                    android:gravity="center"
+                                    android:textColor="@color/rowupp"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablOstatokMinus2"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablZarplataMinus2"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+                            </TableRow>
+
+                            <TableRow
+                                android:layout_margin="8dp"
+                                android:background="#F5F4FC">
+
+                                <TextView
+                                    android:id="@+id/tablMountMinus1"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablChekedMinus1"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="0.2
+    "
+                                    android:gravity="center"
+                                    android:textColor="@color/rowupp"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablOstatokMinus1"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablZarplataMinus1"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+                            </TableRow>
+
+                            <TableRow
+                                android:layout_margin="8dp"
+                                android:background="#6D5BBE"
+                                android:padding="3dp">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:background="#F3F2FA"
+                                    android:gravity="center"
+                                    android:text="На текущий момент"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+
+                            </TableRow>
+
+
+                            <TableRow
+                                android:layout_margin="8dp"
+                                android:background="#F5F4FC">
+
+                                <TextView
+                                    android:id="@+id/tablMount"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablCheked"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="0.2"
+                                    android:gravity="center"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tablOstatok"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tablZarplata"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+                            </TableRow>
+
+                        </TableLayout>
+                    </androidx.cardview.widget.CardView>
+
+                </androidx.cardview.widget.CardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </FrameLayout>
+
+    <!-- Нижняя область — от Guideline до низа (70%) -->
+    <FrameLayout
+        android:id="@+id/bottom_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/material_on_surface_stroke"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/guideline_horizontal_30">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:backgroundTint="@color/cardview_shadow_end_color"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/column_left"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/cardview_shadow_start_color">
+
+                <Button
+                    android:id="@+id/add_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="@color/material_on_surface_stroke"
+                    android:insetLeft="3dp"
+                    android:insetTop="3dp"
+                    android:insetRight="1.5dp"
+                    android:insetBottom="3dp"
+                    android:text="@string/menu_bar_add"
+                    android:textColor="#E2E2E2"
+                    android:textSize="16sp"
+                    android:textStyle="normal"
+                    app:cornerRadius="3dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/column_center"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/cardview_shadow_start_color">
+
+                <Button
+                    android:id="@+id/home_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="@color/cardview_shadow_start_color"
+                    android:insetLeft="1.5dp"
+                    android:insetTop="3dp"
+                    android:insetRight="1.5dp"
+                    android:insetBottom="3dp"
+                    android:text="@string/menu_bar_home"
+                    android:textColor="#E2E2E2"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="3dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/column_right"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/cardview_shadow_start_color">
+
+                <Button
+                    android:id="@+id/spisok_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="@color/material_on_surface_stroke"
+                    android:insetLeft="1.5dp"
+                    android:insetTop="3dp"
+                    android:insetRight="1.5dp"
+                    android:insetBottom="3dp"
+                    android:text="@string/menu_bar_spisok"
+                    android:textColor="#E2E2E2"
+                    android:textSize="16sp"
+                    android:textStyle="normal"
+                    app:cornerRadius="3dp" />
+            </FrameLayout>
+
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
