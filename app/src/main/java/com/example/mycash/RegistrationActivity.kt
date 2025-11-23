@@ -32,6 +32,9 @@ binding.iconSelection.root.visibility = View.GONE
                 iconSelection.icon4.imageViewLogo.setImageResource(R.drawable.user_icon_5)
                 iconSelection.icon5.imageViewLogo.setImageResource(R.drawable.user_icon_6)
                 iconSelection.icon6.imageViewLogo.setImageResource(R.drawable.user_icon_7)
+                iconSelection.icon7.imageViewLogo.setImageResource(R.drawable.user_icon_1)
+
+                selectingProfileIcon(this)
             }
         }
 

@@ -102,6 +102,17 @@
                         layout="@layout/icon_item" />
                 </androidx.cardview.widget.CardView>
 
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/iconSelectionItem7"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:cardBackgroundColor="?android:attr/windowSplashScreenBackground">
+
+                    <include
+                        android:id="@+id/icon7"
+                        layout="@layout/icon_item" />
+                </androidx.cardview.widget.CardView>
+
             </LinearLayout>
         </HorizontalScrollView>
     </androidx.cardview.widget.CardView>
