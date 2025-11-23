@@ -8,7 +8,7 @@
     <androidx.cardview.widget.CardView
         android:layout_width="150dp"
         android:layout_height="180dp"
-        app:cardBackgroundColor="#001D1B20"
+        app:cardBackgroundColor="#771D1B20"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -23,7 +23,7 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                app:cardBackgroundColor="@color/material_on_surface_stroke"
+                app:cardBackgroundColor="#00D6D6D6"
                 app:cardCornerRadius="72dp">
 
                 <ImageView

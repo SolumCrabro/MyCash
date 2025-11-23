@@ -46,6 +46,7 @@
 
         <include
             android:id="@+id/iconSelection"
-            layout="@layout/icon_selection" />
+            layout="@layout/icon_selection"
+            tools:visibility="gone" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

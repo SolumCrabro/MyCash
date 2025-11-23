@@ -8,8 +8,8 @@
     <androidx.cardview.widget.CardView
         android:layout_width="150dp"
         android:layout_height="150dp"
-        app:cardBackgroundColor="@color/material_on_surface_stroke"
-        app:cardCornerRadius="72dp" >
+        app:cardBackgroundColor="#00343434"
+        app:cardCornerRadius="72dp">
 
         <ImageView
             android:id="@+id/imageViewLogo"
