@@ -59,8 +59,11 @@ class MainActivity : AppCompatActivity() {
             val intent = android.content.Intent(this, SpisokActivity::class.java)
             intent.putExtra("dataVerification", startDataSalary)
             startActivity(intent)
+        }
 
-
+        binding.probnyiButton.setOnClickListener {
+            val intent = android.content.Intent(this, RegistrationActivity::class.java)
+            startActivity(intent)
         }
     }
 

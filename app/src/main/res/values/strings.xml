@@ -7,6 +7,8 @@
     <string name="ChekOff">\u2716</string>
     <string name="upArrow">\u21D1</string>
     <string name="downArrow">\u21D3</string>
+    <string name="registrationActivityLogo">Пользователь</string>
+    <string name="regUserName">Profile</string>
 
 
 </resources>
