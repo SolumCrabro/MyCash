@@ -15,6 +15,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var listManager: ListDataManager
     val listCash = mutableListOf<Cash>()
+    var user: User? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +31,9 @@ class MainActivity : AppCompatActivity() {
         listManager = ListDataManager(this)
         val loadList = listManager.loadCashs()
         listCash.addAll(loadList)
+        user = listManager.loadUser()
+        if (user == null){val intent = android.content.Intent(this, RegistrationActivity::class.java)
+            startActivity(intent)}
 
 
         val dataUi = getNowDate()

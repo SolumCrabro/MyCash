@@ -3,6 +3,7 @@ package com.example.mycash
 import android.content.Context
 import com.google.gson.reflect.TypeToken
 import com.google.gson.Gson
+import kotlinx.coroutines.DEBUG_PROPERTY_VALUE_AUTO
 import java.io.File
 import java.io.IOException
 
@@ -12,6 +13,7 @@ class ListDataManager(private val context: Context) {
 
     private val refreshCash = "refreshCash.json"
     private val uppCash = "uppCash.json"
+    private val user = "user.json"
 
 
     fun saveCashs(itemListCash: List<Cash>) {
@@ -27,6 +29,15 @@ class ListDataManager(private val context: Context) {
         try {
             val file = File(context.filesDir, refreshCash)
             file.writeText(gson.toJson(itemRefreshCash))
+        } catch (e: IOException) {
+            e.printStackTrace()
+        }
+    }
+
+    fun saveUser(itemUser: User) {
+        try {
+            val file = File(context.filesDir, user)
+            file.writeText(gson.toJson(itemUser))
         } catch (e: IOException) {
             e.printStackTrace()
         }
@@ -96,6 +107,26 @@ class ListDataManager(private val context: Context) {
         } catch (e: Exception) {
             e.printStackTrace()
             UppCash(0, "", 0)
+        }
+    }
+
+    fun loadUser(): User? {
+
+        return try {
+            val file = File(context.filesDir, user)
+            if (file.exists()) {
+                val jsonString = file.readText()
+                gson.fromJson(jsonString, User::class.java) ?: User(
+                    "",
+                    "",
+                    Data(0,0,0),
+                    0)
+            } else {
+              null
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            User("", "", Data(0,0,0),0)
         }
     }
 }

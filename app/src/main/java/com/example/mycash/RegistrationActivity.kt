@@ -1,16 +1,26 @@
 package com.example.mycash
 
+import android.app.DatePickerDialog
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import java.util.*
 import com.example.mycash.databinding.ActivityCalendarBinding
 import com.example.mycash.databinding.ActivityRegistrationBinding
+import java.util.Calendar
 
 class RegistrationActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityRegistrationBinding
+    private lateinit var listManager: ListDataManager
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegistrationBinding.inflate(layoutInflater)
@@ -21,22 +31,44 @@ class RegistrationActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-binding.iconSelection.root.visibility = View.GONE
-        binding.creatingAnAccount.logoProfile.setOnClickListener {
-            binding.apply {
-                creatingAnAccount.root.visibility = View.GONE
-                iconSelection.root.visibility = View.VISIBLE
-                iconSelection.icon1.imageViewLogo.setImageResource(R.drawable.user_icon_2)
-                iconSelection.icon2.imageViewLogo.setImageResource(R.drawable.user_icon_3)
-                iconSelection.icon3.imageViewLogo.setImageResource(R.drawable.user_icon_4)
-                iconSelection.icon4.imageViewLogo.setImageResource(R.drawable.user_icon_5)
-                iconSelection.icon5.imageViewLogo.setImageResource(R.drawable.user_icon_6)
-                iconSelection.icon6.imageViewLogo.setImageResource(R.drawable.user_icon_7)
-                iconSelection.icon7.imageViewLogo.setImageResource(R.drawable.user_icon_1)
+listManager = ListDataManager(this)
+            binding.iconSelection.root.visibility = View.GONE
+            binding.creatingAnAccount.logoProfile.setOnClickListener {
+                selectingProfileIcon(this.binding)
+            } //Выбор иконки профиля
+            binding.creatingAnAccount.selectedDataRegButton.setOnClickListener {
+                showDatePicker(binding.creatingAnAccount.registrationDataTextView, this)
+            } // Выбор даты
+            binding.creatingAnAccount.registrationButton.setOnClickListener {
+                try {
+                    var user: User? = checkingRegistrationFields(this.binding)
 
-                selectingProfileIcon(this)
+                         if (user!= null){
+                             listManager.saveUser(user)
+                            toMainActivity(user)
+                         }
+                         else
+                             Toast.makeText(this,"Экземпляр класса не создан", Toast.LENGTH_SHORT).show()
+                } catch (e: Exception) {
+                    Toast.makeText(this,"$e", Toast.LENGTH_SHORT).show()
+                }
+
+
             }
-        }
+
+
+
+
 
     }
+    private fun toMainActivity(user: User) {
+        listManager.saveUser(user)
+        val intent = Intent(this, MainActivity::class.java).apply {
+            putExtra("USER",user)
+        }
+        startActivity(intent)
+    }
+
+
+
 }

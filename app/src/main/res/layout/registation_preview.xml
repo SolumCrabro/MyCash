@@ -81,24 +81,25 @@
                         </androidx.cardview.widget.CardView>
 
                         <EditText
+                            android:id="@+id/registrationUserNameEditText"
                             android:layout_width="match_parent"
                             android:layout_height="50dp"
                             android:ems="10"
                             android:gravity="center"
                             android:hint="Имя пользователя"
                             android:inputType="textPersonName"
-                            android:textColorHint="@color/rowupp"
+                            android:textColorHint="#9A9E9A"
                             android:textSize="24sp" />
 
                         <EditText
-
+                            android:id="@+id/registrationUserPasswordEditText"
                             android:layout_width="match_parent"
                             android:layout_height="50dp"
                             android:ems="10"
                             android:gravity="center"
                             android:hint="Пароль"
-                            android:inputType="textPassword"
-                            android:textColorHint="@color/rowupp"
+                            android:inputType="numberPassword"
+                            android:textColorHint="#9A9E9A"
                             android:textSize="24sp" />
 
                         <ImageView
@@ -155,6 +156,7 @@
                         </androidx.cardview.widget.CardView>
 
                         <TextView
+                            android:id="@+id/registrationDataTextView"
                             android:layout_width="match_parent"
                             android:layout_height="50dp"
                             android:ems="10"
@@ -166,6 +168,7 @@
 
                         <Button
 
+                            android:id="@+id/selectedDataRegButton"
                             android:layout_width="match_parent"
                             android:layout_height="50dp"
                             android:layout_marginStart="50dp"
@@ -223,14 +226,16 @@
                         </androidx.cardview.widget.CardView>
 
                         <EditText
+                            android:id="@+id/registrationSalaryEditText"
                             android:layout_width="match_parent"
                             android:layout_height="50dp"
                             android:ems="10"
                             android:gravity="center"
                             android:hint="Зарплата"
                             android:inputType="number"
-                            android:textColorHint="@color/rowupp"
-                            android:textSize="24sp" />
+                            android:textColorHint="#9A9E9A"
+                            android:textSize="24sp"
+                            android:text=""/>
 
                         <ImageView
                             android:layout_width="match_parent"
@@ -249,7 +254,7 @@
                     app:cardPreventCornerOverlap="false">
 
                     <Button
-                        android:id="@+id/button"
+                        android:id="@+id/registrationButton"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginStart="50dp"
@@ -262,6 +267,8 @@
                         android:textSize="24sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp" />
+
+
 
                 </androidx.cardview.widget.CardView>
 
