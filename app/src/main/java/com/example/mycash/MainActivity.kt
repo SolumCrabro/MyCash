@@ -30,7 +30,7 @@ class MainActivity : AppCompatActivity() {
         }
         listManager = ListDataManager(this)
         val loadList = listManager.loadCashs()
-        listCash.addAll(loadList)
+        listCash.addAll(loadList) // список добавленных денег
         user = listManager.loadUser()
         if (user == null){val intent = android.content.Intent(this, RegistrationActivity::class.java)
             startActivity(intent)}

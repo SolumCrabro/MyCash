@@ -1,21 +1,14 @@
 package com.example.mycash
 
-import android.app.DatePickerDialog
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import java.util.*
-import com.example.mycash.databinding.ActivityCalendarBinding
 import com.example.mycash.databinding.ActivityRegistrationBinding
-import java.util.Calendar
 
 class RegistrationActivity : AppCompatActivity() {
 
@@ -36,6 +29,7 @@ listManager = ListDataManager(this)
             binding.creatingAnAccount.logoProfile.setOnClickListener {
                 selectingProfileIcon(this.binding)
             } //Выбор иконки профиля
+        monthPickerReg(this.binding)
             binding.creatingAnAccount.selectedDataRegButton.setOnClickListener {
                 showDatePicker(binding.creatingAnAccount.registrationDataTextView, this)
             } // Выбор даты
@@ -43,7 +37,7 @@ listManager = ListDataManager(this)
                 try {
                     var user: User? = checkingRegistrationFields(this.binding)
 
-                         if (user!= null){
+                         if (user!= null && user.startMonth!=0){
                              listManager.saveUser(user)
                             toMainActivity(user)
                          }
@@ -55,7 +49,13 @@ listManager = ListDataManager(this)
 
 
             }
-
+       val user = listManager.loadUser()
+        binding.creatingAnAccount.info.text =
+            "Имя: ${user?.nameUser}, " +
+                    "Пароль: ${user?.password}," +
+                    " Дата: ${user?.startData}," +
+                    " Начальный месяц: ${user?.startMonth}," +
+                    "Начальная зарплата: ${user?.startSalary}"
 
 
 

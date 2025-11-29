@@ -166,6 +166,11 @@
                             android:textColorHint="#FFFFFF"
                             android:textSize="24sp" />
 
+                        <NumberPicker
+                            android:id="@+id/monthPicker"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
                         <Button
 
                             android:id="@+id/selectedDataRegButton"
@@ -192,6 +197,7 @@
                     app:cardCornerRadius="0dp"
                     app:cardElevation="0dp"
                     app:cardPreventCornerOverlap="false">
+
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -242,6 +248,8 @@
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/divider_ignite_50" />
 
+
+
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -271,6 +279,12 @@
 
 
                 </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    />
 
             </LinearLayout>
         </ScrollView>

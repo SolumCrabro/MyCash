@@ -120,13 +120,13 @@ class ListDataManager(private val context: Context) {
                     "",
                     "",
                     Data(0,0,0),
-                    0)
+                    0,0)
             } else {
               null
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            User("", "", Data(0,0,0),0)
+            User("", "", Data(0,0,0),0,0)
         }
     }
 }

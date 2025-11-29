@@ -1,15 +1,19 @@
 package com.example.mycash
 
+import android.app.Activity
 import android.app.ActivityOptions
 import android.app.DatePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.NumberPicker
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat.startActivity
+import com.example.mycash.databinding.ActivityMainBinding
 import com.example.mycash.databinding.ActivityRegistrationBinding
 import java.util.Calendar
 
@@ -98,20 +102,31 @@ fun showDatePicker(textView: TextView, context: Context) {
 
 } //выбор даты календарь диалог
 
+fun monthPickerReg(b: ActivityRegistrationBinding){
+    val monthList = arrayOf("Выбери месяц","Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь")
+    b.creatingAnAccount.monthPicker.minValue = 1
+    b.creatingAnAccount.monthPicker.maxValue = 13
+    b.creatingAnAccount.monthPicker.displayedValues = monthList
+
+
+}  // Выбор месяца(Reg)
+
 fun checkingRegistrationFields(b: ActivityRegistrationBinding): User?{
 
 
     val data : Data? = convertingStringToDate(b.creatingAnAccount.registrationDataTextView.text.toString())
-    val salary: String? = b.creatingAnAccount.registrationSalaryEditText.text.toString()
-    val userName: String? = b.creatingAnAccount.registrationUserNameEditText.text.toString()
-    val userPassword: String? = b.creatingAnAccount.registrationUserPasswordEditText.text.toString()
-val user = if (data!= null&&salary!= null&&(userName!= null&&userName.length > 1)&&(userPassword != null&&userPassword.length > 1)){
+    val salary: String = b.creatingAnAccount.registrationSalaryEditText.text.toString()
+    val userName: String = b.creatingAnAccount.registrationUserNameEditText.text.toString()
+    val userPassword: String = b.creatingAnAccount.registrationUserPasswordEditText.text.toString()
+    val startMonth = b.creatingAnAccount.monthPicker.value
+val user = if (data!= null&&salary!= null&&(userName!= null&&userName.length > 1)&&(userPassword != null&&userPassword.length > 1)&& startMonth != 0){
     val salaryInt:Int = salary.toInt()
     User(
         userName,
         userPassword,
         data,
-        salaryInt
+        salaryInt,
+        startMonth -1
     )
 
 }
@@ -146,19 +161,35 @@ fun convertingStringToDate(dateString: String): Data? {
 
     // Создаём и возвращаем объект Data
     return Data(year, month, day)
-} // приобразует строку в Data
+} // приобразует строку в Data или null
 
 fun checkingUser(user:User?): Boolean{
     return if (
         (user?.nameUser != "" || user != null)&&
         (user?.password != "" || user!= null)&&
         (user != null ||user?.startData?.year!= 0 &&user?.startData?.month != 0 && user?.startData?.dayOfMonth!= 0)&&
-        (!(user?.startSalary!! >= 1 && user == null)))
+        (!(user?.startSalary!! >= 1 && user == null))&& user.startMonth !=0)
         true
     else
         false
 
+}  // проверяет существует ли User
+
+fun logic(listCash: List<Cash>,user: User,refreshCash: RefreshCash,uppCash: UppCash,b: ActivityMainBinding){
+    val allFundsReceived = addingValuesFromListCash(listCash)  // все полученные средства
+    val user = user
+    val refresh = refreshCash
+    val upp = uppCash
+
+
 }
+
+fun addingValuesFromListCash(list: List<Cash>): Int{
+var result = 0
+    for (cash in list)
+        result += cash.sum
+    return result
+} //считает сумму всех денег из списка
 
 
 
