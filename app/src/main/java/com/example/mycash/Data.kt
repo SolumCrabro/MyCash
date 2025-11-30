@@ -5,7 +5,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-data class Data (var year: Int, var month: Int, var dayOfMonth: Int): Serializable {
+data class Data (
+    var year: Int,
+    var month: Int,
+    var dayOfMonth: Int): Serializable {
 
     fun monthsBetween(oneDate: Data, secondDate: Data): Int {
         val startYear = oneDate.year

@@ -15,7 +15,10 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat.startActivity
 import com.example.mycash.databinding.ActivityMainBinding
 import com.example.mycash.databinding.ActivityRegistrationBinding
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 fun selectingProfileIcon(binding: ActivityRegistrationBinding) {
 
@@ -175,14 +178,323 @@ fun checkingUser(user:User?): Boolean{
 
 }  // проверяет существует ли User
 
-fun logic(listCash: List<Cash>,user: User,refreshCash: RefreshCash,uppCash: UppCash,b: ActivityMainBinding){
-    val allFundsReceived = addingValuesFromListCash(listCash)  // все полученные средства
+fun logic(listCash: List<Cash>,user: User,refreshCash: RefreshCash,uppCash: UppCash,b: ActivityMainBinding,context: Context) {
+    var allFundsReceived = addingValuesFromListCash(listCash)  // все полученные средства
     val user = user
     val refresh = refreshCash
     val upp = uppCash
+    val dataUi = getNowDate()
+    var partCash = 0
 
 
-}
+    if (user.startSalary == upp.summ && (user.startData.year == refresh.date.year && user.startData.month == refresh.date.month && user.startData.dayOfMonth == refresh.date.dayOfMonth)) { // Если сумма увеличения зарплаты и дата проверки не менялась
+        var startDataSalaryCopy = user.startData.copy()
+        var partCash = 0
+
+        val dataUiMinus1 = Data(
+            dataUi.year,
+            dataUi.month - 1,
+            dataUi.dayOfMonth
+        )
+        val dataUiMinus2 = Data(
+            dataUi.year,
+            dataUi.month - 2,
+            dataUi.dayOfMonth
+        )
+        val dataUiMinus3 = Data(
+            dataUi.year,
+            dataUi.month - 3,
+            dataUi.dayOfMonth
+        )
+
+        while ((allFundsReceived > user.startSalary) && (dataUi.month != user.startMonth && dataUi.year != user.startData.year)) {
+            allFundsReceived -= user.startSalary
+            if (user.startMonth == 12) {
+                startDataSalaryCopy.year += 1
+                startDataSalaryCopy.month = 1
+            } else
+                startDataSalaryCopy.month = user.startMonth + 1
+
+        }
+
+        val dataForRaznica = user.startData.copy()
+        val raznicaMount = dataForRaznica.monthsBetween(user.startData, dataUi)
+        partCash = allFundsReceived - (user.startSalary * raznicaMount + user.startSalary)
+        var partCashCheked =
+            (user.startMonth == dataUiMinus3.month || allFundsReceived > user.startSalary)
+
+
+        b.apply {
+            tablMount.text = dataUi.whatMouth()  // текущий месяц в таблице низ
+
+            tablCheked.text =
+                if (partCash > 0 || partCash == 0) {  // положительное или отридцательное значение
+                    context.getString(R.string.upArrow)
+                } else {
+                    context.getString(R.string.downArrow)
+                }
+            tablCheked.setTextColor(
+                if (partCash >= 0) context.getColor(R.color.rowupp) else context.getColor(
+                    R.color.rowdoun
+                )
+            )
+            tablOstatok.setTextColor(
+                if (partCash >= 0) context.getColor(R.color.rowupp) else context.getColor(
+                    R.color.rowdoun
+                )
+            )
+            tablOstatok.text = when {
+                partCash > 0 -> "${partCash}$"
+                partCash == 0 -> "0"
+                else -> {
+                    "${partCash}$"
+                }
+            }
+
+            tablZarplata.text = "${user.startSalary}$"
+
+
+
+
+            tablMountMinus1.text = dataUiMinus1.whatMouth()
+            tablZarplataMinus1.text = "${user.startSalary}$"
+            tablOstatokMinus1.text =
+                if (partCash + user.startSalary > 0 || partCash + user.startSalary == 0) {
+                    "${user.startSalary}$"
+                } else {
+                    "${partCash + user.startSalary}$"
+                }
+            tablChekedMinus1.text =
+                if (partCash + user.startSalary > 0 || partCash + user.startSalary == 0) {
+                    context.getString(R.string.ChekOn)
+                } else {
+                    context.getString(R.string.ChekOff)
+                }
+            tablChekedMinus1.setTextColor(
+                if (partCash + user.startSalary > 0 || partCash + user.startSalary == 0) context.getColor(
+                    R.color.rowupp
+                ) else context.getColor(R.color.rowdoun)
+            )
+            tablOstatokMinus1.setTextColor(
+                if (partCash + user.startSalary > 0 || partCash + user.startSalary == 0) context.getColor(
+                    R.color.rowupp
+                ) else context.getColor(R.color.rowdoun)
+            )
+
+
+            tablMountMinus2.text = dataUiMinus2.whatMouth()
+            tablZarplataMinus2.text = "${user.startSalary}$"
+            tablOstatokMinus2.text =
+                if (partCash + user.startSalary * 2 > 0 || partCash + user.startSalary * 2 == 0) {
+                    "${user.startSalary}$"
+                } else {
+                    "${partCash + user.startSalary * 2}$"
+                }
+            tablChekedMinus2.text =
+                if (partCash + user.startSalary * 2 > 0 || partCash + user.startSalary * 2 == 0) {
+                    context.getString(R.string.ChekOn)
+                } else {
+                    context.getString(R.string.ChekOff)
+                }
+            tablChekedMinus2.setTextColor(
+                if (partCash + user.startSalary * 2 > 0 || partCash + user.startSalary * 2 == 0) context.getColor(
+                    R.color.rowupp
+                ) else context.getColor(R.color.rowdoun)
+            )
+            tablOstatokMinus2.setTextColor(
+                if (partCash + user.startSalary * 2 > 0 || partCash + user.startSalary * 2 == 0) context.getColor(
+                    R.color.rowupp
+                ) else context.getColor(R.color.rowdoun)
+            )
+
+
+            tablMountMinus3.text = dataUiMinus3.whatMouth()
+            tablZarplataMinus3.text = "${user.startSalary}$"
+            tablOstatokMinus3.text =
+                if (partCash + user.startSalary * 3 > 0 || partCash + user.startSalary * 3 == 0) {
+                    "${/*partCash + salaryMonth*3*/user.startSalary}$"
+                } else {
+                    "${partCash + user.startSalary * 3}$"
+                }
+            tablChekedMinus3.text =
+                if (partCash + user.startSalary * 3 > 0 || partCash + user.startSalary * 3 == 0) {
+                    context.getString(R.string.ChekOn)
+                } else {
+                    context.getString(R.string.ChekOff)
+                }
+            tablChekedMinus3.setTextColor(
+                if (partCash + user.startSalary * 3 > 0 || partCash + user.startSalary * 3 == 0) context.getColor(
+                    R.color.rowupp
+                ) else context.getColor(R.color.rowdoun)
+            )
+            tablOstatokMinus3.setTextColor(
+                if (partCash + user.startSalary * 3 > 0 || partCash + user.startSalary * 3 == 0) context.getColor(
+                    R.color.rowupp
+                ) else context.getColor(R.color.rowdoun)
+            )
+        }
+
+    } else if (user.startSalary != upp.summ && (user.startData.year == refresh.date.year && user.startData.month == refresh.date.month && user.startData.dayOfMonth == refresh.date.dayOfMonth))  // Если сумма зарплаты поменялась а дата проверки не менялась
+    {
+        var startDataSalaryCopy = user.startData.copy()
+        var partCash = 0
+        val upSumm = uppCash.summ
+
+        val dataUiMinus1 = Data(
+            dataUi.year,
+            dataUi.month - 1,
+            dataUi.dayOfMonth
+        )
+        val dataUiMinus2 = Data(
+            dataUi.year,
+            dataUi.month - 2,
+            dataUi.dayOfMonth
+        )
+        val dataUiMinus3 = Data(
+            dataUi.year,
+            dataUi.month - 3,
+            dataUi.dayOfMonth
+        )
+
+        /* while ((allFundsReceived > user.startSalary) && (dataUi.month != user.startMonth && dataUi.year != user.startData.year)){
+            allFundsReceived -= user.startSalary
+            if (user.startMonth == 12){
+                startDataSalaryCopy.year += 1
+                startDataSalaryCopy.month = 1
+            }
+            else
+                startDataSalaryCopy.month = user.startMonth + 1
+
+        }*/
+        while ((allFundsReceived > user.startSalary) && (dataUi.month != user.startMonth && dataUi.year != user.startData.year) && (startDataSalaryCopy.month != upp.monthStringToInt() && startDataSalaryCopy.year != upp.year)) {
+            allFundsReceived -= upSumm
+            if (user.startMonth == 12) {
+                startDataSalaryCopy.year += 1
+                startDataSalaryCopy.month = 1
+            } else
+                startDataSalaryCopy.month = user.startMonth + 1
+
+        }
+        while ((allFundsReceived > user.startSalary) && (dataUi.month != user.startMonth && dataUi.year != user.startData.year) && (startDataSalaryCopy.month == upp.monthStringToInt() && startDataSalaryCopy.year == upp.year)) {
+            allFundsReceived -= upp.summ
+            if (upp.monthStringToInt() == 12) {
+                startDataSalaryCopy.year += 1
+                startDataSalaryCopy.month = 1
+            } else
+                startDataSalaryCopy.month = user.startMonth + 1
+
+        }
+
+
+
+
+        val dataForRaznica = user.startData.copy()
+        val raznicaMount = dataForRaznica.monthsBetween(user.startData,dataUi)
+        partCash = allFundsReceived - (user.startSalary*raznicaMount + user.startSalary)
+        var partCashCheked =  (user.startMonth == dataUiMinus3.month||allFundsReceived > user.startSalary)
+
+
+        b.apply {
+            tablMount.text = dataUi.whatMouth()  // текущий месяц в таблице низ
+
+            tablCheked.text = if (partCash > 0 || partCash == 0) {  // положительное или отридцательное значение
+                context.getString(R.string.upArrow)
+            } else {
+                context.getString(R.string.downArrow)
+            }
+            tablCheked.setTextColor(if (partCash >= 0 ) context.getColor(R.color.rowupp) else context.getColor(R.color.rowdoun))
+            tablOstatok.setTextColor(if(partCash >= 0 ) context.getColor(R.color.rowupp) else context.getColor(R.color.rowdoun))
+            tablOstatok.text = when{
+                partCash > 0 -> "${partCash}$"
+                partCash == 0 -> "0"
+                else -> {"${partCash}$"}
+            }
+val checkTabl = startDataSalaryCopy.month >= upp.monthStringToInt() && startDataSalaryCopy.year >= upp.year
+
+            tablZarplata.text = if (checkTabl)
+                "${user.startSalary}"/////////////////////////////////////////////////////
+                else
+                "${upp.summ}$"
+
+
+
+
+            tablMountMinus1.text = dataUiMinus1.whatMouth()
+
+         val checkTablMinus1 = startDataSalaryCopy.month+1  >= upp.monthStringToInt() && startDataSalaryCopy.year >= upp.year
+
+            tablZarplataMinus1.text = if (checkTablMinus1)
+                "${user.startSalary}"
+            else
+                "${upp.summ}$"
+            tablOstatokMinus1.text = if (partCash + user.startSalary > 0 || partCash + user.startSalary == 0) {
+                "${user.startSalary}$"
+            } else {
+                "${partCash + user.startSalary}$"
+            }
+            tablChekedMinus1.text = if (partCash + user.startSalary > 0 || partCash + user.startSalary == 0) {
+                context.getString(R.string.ChekOn)
+            } else {
+                context.getString(R.string.ChekOff)
+            }
+            tablChekedMinus1.setTextColor(if (partCash + user.startSalary > 0 || partCash + user.startSalary == 0) context.getColor(R.color.rowupp) else context.getColor(R.color.rowdoun))
+            tablOstatokMinus1.setTextColor(if(partCash + user.startSalary > 0 || partCash + user.startSalary == 0) context.getColor(R.color.rowupp) else context.getColor(R.color.rowdoun))
+
+
+            tablMountMinus2.text = dataUiMinus2.whatMouth()
+
+           val checkTablMinus2 = startDataSalaryCopy.month+2 >= upp.monthStringToInt() && startDataSalaryCopy.year >= upp.year
+
+            tablZarplataMinus2.text = if (checkTablMinus2)
+                "${user.startSalary}"
+            else
+                "${upp.summ}$"
+            tablOstatokMinus2.text = if (partCash + user.startSalary*2 > 0 || partCash + user.startSalary*2 == 0) {
+                "${user.startSalary}$"
+            } else {
+                "${partCash + user.startSalary*2}$"
+            }
+            tablChekedMinus2.text = if (partCash + user.startSalary*2 > 0 || partCash + user.startSalary*2 == 0) {
+                context.getString(R.string.ChekOn)
+            } else {
+                context.getString(R.string.ChekOff)
+            }
+            tablChekedMinus2.setTextColor(if (partCash + user.startSalary*2 > 0 || partCash + user.startSalary*2 == 0) context.getColor(R.color.rowupp) else context.getColor(R.color.rowdoun))
+            tablOstatokMinus2.setTextColor(if(partCash + user.startSalary*2 > 0 || partCash + user.startSalary*2 == 0) context.getColor(R.color.rowupp) else context.getColor(R.color.rowdoun))
+
+
+            tablMountMinus3.text = dataUiMinus3.whatMouth()
+
+            val checkTablMinus3 = startDataSalaryCopy.month+3 >= upp.monthStringToInt() && startDataSalaryCopy.year >= upp.year
+
+            tablZarplataMinus3.text = if (checkTablMinus3)
+                "${user.startSalary}"
+            else
+                "${upp.summ}$"
+
+            tablOstatokMinus3.text = if (partCash + user.startSalary*3 > 0 || partCash + user.startSalary*3 == 0) {
+                "${/*partCash + salaryMonth*3*/user.startSalary}$"
+            } else {
+                "${partCash + user.startSalary*3}$"
+            }
+            tablChekedMinus3.text = if (partCash + user.startSalary*3 > 0 || partCash + user.startSalary*3 == 0) {
+                context.getString(R.string.ChekOn)
+            } else {
+                context.getString(R.string.ChekOff)
+            }
+            tablChekedMinus3.setTextColor(if (partCash + user.startSalary*3 > 0 || partCash + user.startSalary*3 == 0) context.getColor(R.color.rowupp) else context.getColor(R.color.rowdoun))
+            tablOstatokMinus3.setTextColor(if(partCash + user.startSalary*3 > 0 || partCash + user.startSalary*3 == 0) context.getColor(R.color.rowupp) else context.getColor(R.color.rowdoun))
+        }
+
+    }
+
+
+    }
+
+
+
+
+
 
 fun addingValuesFromListCash(list: List<Cash>): Int{
 var result = 0
@@ -191,5 +503,20 @@ var result = 0
     return result
 } //считает сумму всех денег из списка
 
+fun getNowDate(): Data {
+    val now = Date()
+    val formatter = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+    val dateString = formatter.format(now)
+    val parts = dateString.split(".")
+    val day = parts[0].toInt()
+    val month = parts[1].toInt()
+    val year = parts[2].toInt()
+    return Data(year, month, day)
+} //Определяет текущую дату
+
+
+fun ostatok(){
+
+}
 
 

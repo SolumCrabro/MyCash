@@ -3,7 +3,10 @@ package com.example.mycash
 import java.io.Serializable
 import java.time.YearMonth
 
-class UppCash(val summ: Int,val month: String,val year: Int): Serializable {
+ data class UppCash(
+    val summ: Int,
+    val month: String,
+    val year: Int): Serializable {
 
     fun monthStringToInt(): Int {
         return when (month) {

@@ -251,7 +251,7 @@ class AddActivity : AppCompatActivity() {
                     val newSumm = upp.newSalaryUppTextView.text.toString().toInt()
                     val newYear = upp.yearUppTextView.text.toString().toInt()
 
-                    val uppCash = UppCash(
+                    var uppCash = UppCash(
                         newSumm,
                         upp.monthUppTextView.text.toString(),
                         newYear

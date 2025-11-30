@@ -5,7 +5,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class Cash (val sum: Int, val card: Boolean, val data: Data): Serializable {
+data class Cash (
+    val sum: Int,
+    val card: Boolean,
+    val data: Data): Serializable {
     /*data class DataUi(val year: Int, val month: Int, val dayOfMonth: Int) {
 
         fun dataToString(): String {

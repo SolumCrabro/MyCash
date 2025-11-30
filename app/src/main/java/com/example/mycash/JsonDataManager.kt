@@ -1,6 +1,7 @@
 package com.example.mycash
 
 import android.content.Context
+import android.util.Log
 import com.google.gson.reflect.TypeToken
 import com.google.gson.Gson
 import kotlinx.coroutines.DEBUG_PROPERTY_VALUE_AUTO
@@ -103,6 +104,7 @@ class ListDataManager(private val context: Context) {
                 )
             } else {
                 UppCash(0, "", 0)
+
             }
         } catch (e: Exception) {
             e.printStackTrace()

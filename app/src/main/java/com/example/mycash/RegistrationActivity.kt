@@ -49,7 +49,7 @@ listManager = ListDataManager(this)
 
 
             }
-       val user = listManager.loadUser()
+      /* val user = listManager.loadUser()
         binding.creatingAnAccount.info.text =
             "Имя: ${user?.nameUser}, " +
                     "Пароль: ${user?.password}," +
@@ -57,14 +57,14 @@ listManager = ListDataManager(this)
                     " Начальный месяц: ${user?.startMonth}," +
                     "Начальная зарплата: ${user?.startSalary}"
 
-
+*/
 
 
     }
     private fun toMainActivity(user: User) {
         listManager.saveUser(user)
         val intent = Intent(this, MainActivity::class.java).apply {
-            putExtra("USER",user)
+           // putExtra("USER", user)
         }
         startActivity(intent)
     }

@@ -1,6 +1,9 @@
 package com.example.mycash
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -17,6 +20,10 @@ class MainActivity : AppCompatActivity() {
     val listCash = mutableListOf<Cash>()
     var user: User? = null
 
+    private lateinit var refreshCash: RefreshCash
+    var uppCash: UppCash? = null
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -31,12 +38,36 @@ class MainActivity : AppCompatActivity() {
         listManager = ListDataManager(this)
         val loadList = listManager.loadCashs()
         listCash.addAll(loadList) // список добавленных денег
+
         user = listManager.loadUser()
         if (user == null){val intent = android.content.Intent(this, RegistrationActivity::class.java)
             startActivity(intent)}
 
+        try {  uppCash =
+            listManager.loadUppCashs()
+        } catch (e: Exception) {
+            Toast.makeText(this, "uppCash не собрался", Toast.LENGTH_SHORT).show()
+            uppCash =
+               user?.let { UppCash(it.startSalary, it.monthIntToString(it.startMonth), it.startData.year) }
+        }
+        /*if (uppCash.summ == 0 && uppCash.month =="" && uppCash.year == 0) {
+            user?.let { uppCash = UppCash(it.startSalary,it.monthIntToString(it.startMonth),it.startData.year) }
+        }
+        else
+            Toast.makeText(this,"UppCash не собрался",Toast.LENGTH_SHORT).show()*/
+        refreshCash = listManager.loadRefreshCash()
+        if ((refreshCash.date.year ==0 && refreshCash.date.month == 0 && refreshCash.date.dayOfMonth == 0)&& refreshCash.month == "" && refreshCash.year == 0) {
+            user?.let { refreshCash = RefreshCash(it.startData,it.monthIntToString(it.startMonth),it.startData.year) }
+        }
+        else
+            Toast.makeText(this,"RefreshCash не собрался",Toast.LENGTH_SHORT).show()
 
-        val dataUi = getNowDate()
+
+
+
+
+
+       /* val dataUi = getNowDate()
         val startDataSalary = Data(2025, 9, 15) //Дата начала отсчета зарплаты
 
         val mouthSalary = 1300 //Месячная зарплата
@@ -48,10 +79,11 @@ class MainActivity : AppCompatActivity() {
             dataUi,
             this
         )
-        checedSalary.checkingForTheCurrentMonth(binding)
+        checedSalary.checkingForTheCurrentMonth(binding)*/
 
-        binding.textViewMainProverka.text = "${startDataSalary.dayOfMonth}.${startDataSalary.month}.${startDataSalary.year}"
-
+        //binding.textViewMainProverka.text = "${startDataSalary.dayOfMonth}.${startDataSalary.month}.${startDataSalary.year}"
+        user?.let { logic(listCash, it,refreshCash,uppCash!!,binding,this) }
+        uppCash.let { binding.textViewMainProverka.text = "${uppCash?.summ.toString()}.${uppCash?.month.toString()}, ${uppCash?.year.toString()}"
         binding.addButton.setOnClickListener {
             listManager.saveCashs(listCash)
             val intent = android.content.Intent(this, AddActivity::class.java)
@@ -61,7 +93,7 @@ class MainActivity : AppCompatActivity() {
         binding.spisokButton.setOnClickListener {
             listManager.saveCashs(listCash)
             val intent = android.content.Intent(this, SpisokActivity::class.java)
-            intent.putExtra("dataVerification", startDataSalary)
+            intent.putExtra("dataVerification", refreshCash.date)
             startActivity(intent)
         }
 
@@ -108,4 +140,7 @@ class MainActivity : AppCompatActivity() {
         summ = mouthSalary - summ
         return summ
     }
-}
+}}
+
+
+
