@@ -33,31 +33,8 @@ listManager = ListDataManager(this)
             binding.creatingAnAccount.selectedDataRegButton.setOnClickListener {
                 showDatePicker(binding.creatingAnAccount.registrationDataTextView, this)
             } // Выбор даты
-            binding.creatingAnAccount.registrationButton.setOnClickListener {
-                try {
-                    var user: User? = checkingRegistrationFields(this.binding)
-
-                         if (user!= null && user.startMonth!=0){
-                             listManager.saveUser(user)
-                            toMainActivity(user)
-                         }
-                         else
-                             Toast.makeText(this,"Экземпляр класса не создан", Toast.LENGTH_SHORT).show()
-                } catch (e: Exception) {
-                    Toast.makeText(this,"$e", Toast.LENGTH_SHORT).show()
-                }
 
 
-            }
-      /* val user = listManager.loadUser()
-        binding.creatingAnAccount.info.text =
-            "Имя: ${user?.nameUser}, " +
-                    "Пароль: ${user?.password}," +
-                    " Дата: ${user?.startData}," +
-                    " Начальный месяц: ${user?.startMonth}," +
-                    "Начальная зарплата: ${user?.startSalary}"
-
-*/
 
 
     }
