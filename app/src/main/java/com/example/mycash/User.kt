@@ -11,9 +11,9 @@ import java.util.Locale
 data class User(
     val listCash: List<Cash>,
     val nameUser: String,
-    val password: String,
+    val password: Int,
     val avatar: Int,
-    val listdataCash: List<DataCash>
+    val listDataCash: List<DataCash>
 ) :
     Serializable {
     class DataCash(val data: Data, val startData: MonthAndYear, val salary: Int) {
