@@ -13,7 +13,7 @@ data class User(
     val nameUser: String,
     val password: String,
     val avatar: Int,
-    val dataCash: DataCash
+    val listdataCash: List<DataCash>
 ) :
     Serializable {
     class DataCash(val data: Data, val startData: MonthAndYear, val salary: Int) {
