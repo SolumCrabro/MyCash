@@ -1,5 +1,6 @@
 package com.example.mycash
 
+import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.annotation.RequiresApi
 import java.io.Serializable
@@ -9,45 +10,46 @@ import java.util.Date
 import java.util.Locale
 
 data class User(
-    val listCash: List<Cash>,
-    val nameUser: String,
-    val password: Int,
-    val avatar: Int,
-    val listDataCash: List<DataCash>
+    //Регистационные данные
+    val avatar: Int, // Аватарка
+    val nameUser: String, // Имя пользователя
+    val password: String, // Пароль пользователя
+    val startPeriod: MonthAndYear, // Месяц и год с которого начинаеться учет
+    val dataRegistration: Data, //Дата регистрации (текущая)
+    val startSalary: Int, // Зарплата при регистрации
+
+    val listCash: MutableList<Cash> = mutableListOf(), // Список внесенных средств
+
+    val salaryChanges: MutableList<SalaryChange> = mutableListOf(), // Список Увеличение зарплаты
+
+    val revisions: MutableList<Revision> = mutableListOf()  // Список Ревизия
 ) :
     Serializable {
-    class DataCash(val data: Data, val startData: MonthAndYear, val salary: Int) {
-
-        val endData: MonthAndYear // всегда при обращении получает текуцую дату
-            @RequiresApi(Build.VERSION_CODES.O)
-            get() = MonthAndYear(
-                month = LocalDate.now().monthValue,
-                year = LocalDate.now().year
-            )
-
-        @RequiresApi(Build.VERSION_CODES.O)
-        val periodMonth: Int = endData.month - startData.month // Период месяцев
-
-        val listCashPeriod = mutableListOf<Cash>()
 
 
-        fun fillList(listCash: List<Cash>){
-            var index = 0
-            while ((listCash[index].data.month >= startData.month && listCash[index].data.year >= startData.year)&&(listCash[index].data.month <= endData.month && listCash[index].data.year <= endData.year)){
-                listCashPeriod.add(listCash[index])
-                index ++
-            }
-        } //добовляет в listCashPeriod все поступления между startData и endData
-    }
+    data class SalaryChange(   // Увеличение зарплаты
+        val newSalary: Int,
+        val periodSalaryChange: MonthAndYear
+    )
 
-    class MonthAndYear(val month: Int, val year: Int) {
+    data class MonthAndYear(  // Дата месяц и год
+        val month: Int,
+        val year: Int
+    )
 
-    }
+    data class Revision( // Ревизия зп
+        val date: Data, // дата когда проведена ревизия
+        val periodRevision: MonthAndYear //месяц и год который закрыли в ходе сверки зп
 
-    data class Data (
+    )
+
+    data class Data(
         var year: Int,
         var month: Int,
-        var dayOfMonth: Int): Serializable {
+        var dayOfMonth: Int
+    ) : Serializable {
+
+
         fun monthsBetween(oneDate: Data, secondDate: Data): Int {
             val startYear = oneDate.year
             val startMonth = oneDate.month
@@ -60,12 +62,24 @@ data class User(
 
             return yearDifference * 12 + monthDifference
         }
+
+        @RequiresApi(Build.VERSION_CODES.O)
+        fun getNowDate(): Data {
+            val today = LocalDate.now()
+            return Data(
+                year = today.year,
+                month = today.monthValue,  // 1–12 (январь–декабрь)
+                dayOfMonth = today.dayOfMonth
+            )
+        }
+
         fun dataToString(): String {
 
             val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
             return dateFormat.format(Date(year - 1900, month - 1, dayOfMonth))
 
         }
+
         fun whatMouth(): String {
             return when (month) {
                 1 -> "Январь"
@@ -83,12 +97,25 @@ data class User(
                 else -> "Ошибка"
             }
         } //Определяет месяц по номеру
+
+        fun textToData(text: String): Data {
+            val data = text.split('.')
+            val day = data[0].toInt()
+            val month = data[1].toInt()
+            val year = data[2].toInt()
+
+            val result = Data(year, month, day)
+            return result
+        } // Преобразует текст в дату
+
+
     }
 
-    data class Cash (
+    data class Cash(
         val sum: Int,
         val card: Boolean,
-        val data: Data): Serializable
+        val data: Data
+    ) : Serializable
 
     fun monthIntToString(startMonth: Int): String {
         val result = when (startMonth) {

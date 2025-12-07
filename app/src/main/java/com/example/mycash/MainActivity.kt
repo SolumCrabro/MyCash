@@ -16,8 +16,6 @@ import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    private lateinit var listManager: ListDataManager
-    val listCash = mutableListOf<Cash>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,9 +29,11 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        listManager = ListDataManager(this)
-        val loadList = listManager.loadCashs()
-        listCash.addAll(loadList) // список добавленных денег
+        val user = loadFromFile(this)
+        if (user == null) {
+            // Переходим на экран регистрации
+            startActivity(Intent(this, RegistrationActivity::class.java))
+        }
 
 
 

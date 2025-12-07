@@ -1,5 +1,6 @@
 package com.example.mycash
 
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -15,8 +16,6 @@ class SpisokActivity : AppCompatActivity() {
 
     lateinit var binding: ActivitySpisokBinding
     private val spisokAdapter = SpisokAdapter()
-    private lateinit var listManager :ListDataManager
-    val  listCash = mutableListOf<Cash>()
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,15 +28,16 @@ class SpisokActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        listManager = ListDataManager (this)
-        val loadList = listManager.loadCashs()
-        listCash.addAll(loadList)
-        initRecyclerViewSpisok()
-val startDataSalary: Data? = intent.getParcelableExtra("dataVerification",Data::class.java)
+        val user: User? = loadUserFromJson("user")
+        val cash = User.Cash(200,true, User.Data(2025,8,25))
+        user?.listCash?.add(cash)
+
+        user?.listCash?.let { initRecyclerViewSpisok(it) }
 
 
 
-binding.apply {
+
+/*binding.apply {
     fullCashTextView.text = listCash.sumOf { it.sum }.toString() + " $"
     dataVerificationTextView.text = if (startDataSalary != null) {
         "${startDataSalary.dayOfMonth}.${startDataSalary.month}.${startDataSalary.year}"
@@ -46,27 +46,25 @@ binding.apply {
     }
 mountSalaryTextView.text = startDataSalary?.whatMouth() ?: "Месяц не указан"
 
-}
+}*/
 
 
-binding.textViewSpisokProverka.text = listCash.size.toString()
+/*binding.textViewSpisokProverka.text = listCash.size.toString()*/
 
         binding.homeButton.setOnClickListener {
-            listManager.saveCashs(listCash)
             val intent = android.content.Intent(this, MainActivity::class.java)
             startActivity(intent)
         }
 
 
         binding.addButton.setOnClickListener {
-            listManager.saveCashs(listCash)
             val intent = android.content.Intent(this, AddActivity::class.java)
             startActivity(intent)
         }
 
 
     }
-private fun initRecyclerViewSpisok() {
+private fun initRecyclerViewSpisok(listCash: List<User.Cash> ) {
     binding.apply {
         recyclerViewSpisok.layoutManager = LinearLayoutManager(this@SpisokActivity)
         recyclerViewSpisok.adapter = spisokAdapter

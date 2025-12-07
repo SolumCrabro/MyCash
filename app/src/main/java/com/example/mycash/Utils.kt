@@ -6,6 +6,7 @@ import android.app.DatePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.NumberPicker
 import android.widget.TextView
@@ -13,6 +14,9 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat.startActivity
+import com.example.mycash.User.Cash
+import com.example.mycash.User.Revision
+import com.example.mycash.User.SalaryChange
 import com.example.mycash.databinding.ActivityMainBinding
 import com.example.mycash.databinding.ActivityRegistrationBinding
 import java.text.SimpleDateFormat
@@ -21,59 +25,87 @@ import java.util.Date
 import java.util.Locale
 
 fun selectingProfileIcon(binding: ActivityRegistrationBinding) {
-
+    val icon1 = R.drawable.user_icon_1
+    val icon2 = R.drawable.user_icon_2
+    val icon3 = R.drawable.user_icon_3
+    val icon4 = R.drawable.user_icon_4
+    val icon5 = R.drawable.user_icon_5
+    val icon6 = R.drawable.user_icon_6
+    val icon7 = R.drawable.user_icon_7
     binding.apply {
 
         creatingAnAccount.root.visibility = View.GONE
         iconSelection.root.visibility = View.VISIBLE
-        iconSelection.icon1.imageViewLogo.setImageResource(R.drawable.user_icon_2)
-        iconSelection.icon2.imageViewLogo.setImageResource(R.drawable.user_icon_3)
-        iconSelection.icon3.imageViewLogo.setImageResource(R.drawable.user_icon_4)
-        iconSelection.icon4.imageViewLogo.setImageResource(R.drawable.user_icon_5)
-        iconSelection.icon5.imageViewLogo.setImageResource(R.drawable.user_icon_6)
-        iconSelection.icon6.imageViewLogo.setImageResource(R.drawable.user_icon_7)
-        iconSelection.icon7.imageViewLogo.setImageResource(R.drawable.user_icon_1)
+
+
+        iconSelection.icon1.imageViewLogo.setImageResource(icon2)
+        iconSelection.icon1.imageViewLogo.tag = icon2
+
+        iconSelection.icon2.imageViewLogo.setImageResource(icon3)
+        iconSelection.icon2.imageViewLogo.tag = icon3
+
+        iconSelection.icon3.imageViewLogo.setImageResource(icon4)
+        iconSelection.icon3.imageViewLogo.tag = icon4
+
+        iconSelection.icon4.imageViewLogo.setImageResource(icon5)
+        iconSelection.icon4.imageViewLogo.tag = icon5
+
+        iconSelection.icon5.imageViewLogo.setImageResource(icon6)
+        iconSelection.icon5.imageViewLogo.tag = icon6
+
+        iconSelection.icon6.imageViewLogo.setImageResource(icon7)
+        iconSelection.icon6.imageViewLogo.tag = icon7
+
+        iconSelection.icon7.imageViewLogo.setImageResource(icon1)
+        iconSelection.icon7.imageViewLogo.tag = icon1
 
 
         iconSelection.icon1.root.setOnClickListener {
             iconSelection.root.visibility = View.GONE
             creatingAnAccount.root.visibility = View.VISIBLE
-            creatingAnAccount.iconLogo.imageView.setImageResource(R.drawable.user_icon_2)
+            creatingAnAccount.iconLogo.imageView.setImageResource(icon2)
+            creatingAnAccount.iconLogo.imageView.tag = icon2
         }
         iconSelection.icon2.root.setOnClickListener {
             iconSelection.root.visibility = View.GONE
             creatingAnAccount.root.visibility = View.VISIBLE
-            creatingAnAccount.iconLogo.imageView.setImageResource(R.drawable.user_icon_3)
+            creatingAnAccount.iconLogo.imageView.setImageResource(icon3)
+            creatingAnAccount.iconLogo.imageView.tag = icon3
         }
 
         iconSelection.icon3.root.setOnClickListener {
             iconSelection.root.visibility = View.GONE
             creatingAnAccount.root.visibility = View.VISIBLE
-            creatingAnAccount.iconLogo.imageView.setImageResource(R.drawable.user_icon_4)
+            creatingAnAccount.iconLogo.imageView.setImageResource(icon4)
+            creatingAnAccount.iconLogo.imageView.tag = icon4
         }
 
         iconSelection.icon4.root.setOnClickListener {
             iconSelection.root.visibility = View.GONE
             creatingAnAccount.root.visibility = View.VISIBLE
-            creatingAnAccount.iconLogo.imageView.setImageResource(R.drawable.user_icon_5)
+            creatingAnAccount.iconLogo.imageView.setImageResource(icon5)
+            creatingAnAccount.iconLogo.imageView.tag = icon5
         }
 
         iconSelection.icon5.root.setOnClickListener {
             iconSelection.root.visibility = View.GONE
             creatingAnAccount.root.visibility = View.VISIBLE
-            creatingAnAccount.iconLogo.imageView.setImageResource(R.drawable.user_icon_6)
+            creatingAnAccount.iconLogo.imageView.setImageResource(icon6)
+            creatingAnAccount.iconLogo.imageView.tag = icon6
         }
 
         iconSelection.icon6.root.setOnClickListener {
             iconSelection.root.visibility = View.GONE
             creatingAnAccount.root.visibility = View.VISIBLE
-            creatingAnAccount.iconLogo.imageView.setImageResource(R.drawable.user_icon_7)
+            creatingAnAccount.iconLogo.imageView.setImageResource(icon7)
+            creatingAnAccount.iconLogo.imageView.tag = icon7
         }
 
         iconSelection.icon7.root.setOnClickListener {
             iconSelection.root.visibility = View.GONE
             creatingAnAccount.root.visibility = View.VISIBLE
-            creatingAnAccount.iconLogo.imageView.setImageResource(R.drawable.user_icon_1)
+            creatingAnAccount.iconLogo.imageView.setImageResource(icon1)
+            creatingAnAccount.iconLogo.imageView.tag = icon1
         }
     }
 }  /* Выбор иконки для профиля */
@@ -105,8 +137,22 @@ fun showDatePicker(textView: TextView, context: Context) {
 
 } //выбор даты календарь диалог
 
-fun monthPickerReg(b: ActivityRegistrationBinding){
-    val monthList = arrayOf("Выбери месяц","Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь")
+fun monthPickerReg(b: ActivityRegistrationBinding) {
+    val monthList = arrayOf(
+        "Выбери месяц",
+        "Январь",
+        "Февраль",
+        "Март",
+        "Апрель",
+        "Май",
+        "Июнь",
+        "Июль",
+        "Август",
+        "Сентябрь",
+        "Октябрь",
+        "Ноябрь",
+        "Декабрь"
+    )
     b.creatingAnAccount.monthPicker.minValue = 1
     b.creatingAnAccount.monthPicker.maxValue = 13
     b.creatingAnAccount.monthPicker.displayedValues = monthList
@@ -114,31 +160,58 @@ fun monthPickerReg(b: ActivityRegistrationBinding){
 
 }  // Выбор месяца(Reg)
 
-fun checkingRegistrationFields(b: ActivityRegistrationBinding): User?{
+fun checkingRegistrationFields(b: ActivityRegistrationBinding): User? {
 
 
-    val data : Data? = convertingStringToDate(b.creatingAnAccount.registrationDataTextView.text.toString())
-    val salary: String = b.creatingAnAccount.registrationSalaryEditText.text.toString()
+    val dataRegistration: User.Data? =
+        convertingStringToDate(b.creatingAnAccount.registrationDataTextView.text.toString())
+
+    val avatar = try {
+        b.creatingAnAccount.iconLogo.imageView.tag as Int
+    } catch (e: Exception) {
+        Log.e("TAG", "$e", e)
+    }
+
     val userName: String = b.creatingAnAccount.registrationUserNameEditText.text.toString()
+
     val userPassword: String = b.creatingAnAccount.registrationUserPasswordEditText.text.toString()
-    val startMonth = b.creatingAnAccount.monthPicker.value
-val user = if (data!= null&&salary!= null&&(userName!= null&&userName.length > 1)&&(userPassword != null&&userPassword.length > 1)&& startMonth != 0){
-    val salaryInt:Int = salary.toInt()
-    User(
-        userName,
-        userPassword,
-        data,
-        salaryInt,
-        startMonth -1
-    )
 
-}
-    else null
+    val startPeriod =
+        dataRegistration?.let { User.MonthAndYear(b.creatingAnAccount.monthPicker.value -1, it.year) }
 
-return user
+    val startSalaryString = b.creatingAnAccount.registrationSalaryEditText.text.toString()
+
+    val startSalaryInt = if (startSalaryString != "")
+        startSalaryString.toInt()
+    else
+        0
+
+    val listCash: MutableList<Cash> = mutableListOf()
+
+    val salaryChanges: MutableList<SalaryChange> = mutableListOf()
+
+    val revisions: MutableList<Revision> = mutableListOf()
+
+    val user =
+        if (dataRegistration != null && avatar != null && userName.isNotEmpty() && userPassword.isNotEmpty() && startPeriod?.year != null && startPeriod.month != 1 && startSalaryInt != 0) {
+            User(
+                avatar,
+                userName,
+                userPassword,
+                startPeriod,
+                dataRegistration,
+                startSalaryInt,
+                listCash,
+                salaryChanges,
+                revisions
+            )
+
+        } else null
+
+    return user
 } // проверяет поля и создоет класс User
 
-fun convertingStringToDate(dateString: String): Data? {
+fun convertingStringToDate(dateString: String): User.Data? {
     // Разделяем строку по точке
     val parts = dateString.split('.')
 
@@ -163,21 +236,11 @@ fun convertingStringToDate(dateString: String): Data? {
     }
 
     // Создаём и возвращаем объект Data
-    return Data(year, month, day)
+    return User.Data(year, month, day)
 } // приобразует строку в Data или null
 
 
-
-
-
-
-
-
-
-
-
-
-fun getNowDate(): Data {
+/*fun getNowDate(): Data {
     val now = Date()
     val formatter = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
     val dateString = formatter.format(now)
@@ -186,7 +249,7 @@ fun getNowDate(): Data {
     val month = parts[1].toInt()
     val year = parts[2].toInt()
     return Data(year, month, day)
-} //Определяет текущую дату
+} //Определяет текущую дату*/
 
 
 

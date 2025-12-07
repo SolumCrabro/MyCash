@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mycash.databinding.SpisokItemBinding
 
 class SpisokAdapter: RecyclerView.Adapter<SpisokAdapter.SpisokHolder>() {
-val listCash = ArrayList<Cash>()
+val listCash = ArrayList<User.Cash>()
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -32,7 +32,7 @@ return listCash.size
     class SpisokHolder(item: View): RecyclerView.ViewHolder(item) {
         val binding = SpisokItemBinding.bind(item)
 
-        fun bind(cash: Cash) = with(binding) {
+        fun bind(cash: User.Cash) = with(binding) {
 dataTextView.text = "${cash.data.dayOfMonth}.${cash.data.month}.${cash.data.year}"
 sumTextView.text = "${cash.sum} $"
 cardTextView.text = if (cash.card) "Карта" else "Наличные"
@@ -40,7 +40,7 @@ cardTextView.text = if (cash.card) "Карта" else "Наличные"
 
     }
 
-    fun addCash(cash: Cash) {       // Функция для добавления нового элемента
+    fun addCash(cash: User.Cash) {       // Функция для добавления нового элемента
         listCash.add(cash) // Добавляем новый элемент в список
         notifyDataSetChanged() // Обновляем RecyclerView
     } // Функция для добавления нового элемента
