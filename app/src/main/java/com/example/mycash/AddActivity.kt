@@ -45,7 +45,7 @@ class AddActivity : AppCompatActivity() {
             insets
         }
 
-
+        val user = loadFromFile(this)
 
 
 
@@ -87,19 +87,20 @@ class AddActivity : AppCompatActivity() {
 
                         // Действие при ножаттии на кнопку добавить средства
 
-                        /*  showMaterialAlertDialog(
-                            context = it.context,
+                         showMaterialAlertDialog(
+                            user,
+                             context = it.context,
                             onCashAdded = { cash ->
                                 // Обрабатываем созданный объект Cash
 
-                                listCash.add(cash)
-                                listManager.saveCashs(listCash)
+                                user?.listCash?.add(cash)
+                                user?.let { it1 -> saveToFile(it.context,it1) }
 
                                 logTransaction(cash) //Для ресйклер вю !!!
-                                binding.textViewAddProverka.setText(listCash.size.toString())
+                                binding.textViewAddProverka.setText(user?.listCash?.size.toString())
                                 showCustomToastStandard(
                                     it.context,
-                                    "${listCash.size.toString()}",
+                                    "${user?.listCash?.size.toString()}",
                                     R.drawable.ringing32
                                 )
                             },
@@ -120,7 +121,7 @@ class AddActivity : AppCompatActivity() {
                             R.drawable.negative32
                         )
 
-                    }*/
+                    }
 
                     } // Кнопка добавления средств
 
@@ -159,7 +160,7 @@ class AddActivity : AppCompatActivity() {
 
             }  // Кнопка список транзакций
 
-        }
+
 
     }
     fun addBCardViewClick() {     // Введение средств
@@ -353,12 +354,13 @@ class AddActivity : AppCompatActivity() {
     }
 
 
-    /*fun showMaterialAlertDialog(
+    fun showMaterialAlertDialog(
+        user:User?,
         context: Context,
-        user: (User) -> Unit,
+        onCashAdded: (User.Cash) -> Unit,
         onDialogCancelled: () -> Unit = {}
     ) {
-        val data: User.Data = user.textToDate (binding.add.textView2.text.toString())
+        val data = textToData(binding.add.textView2.text.toString())
         val cashAddString = binding.add.addCashTextView.text.toString()
         val card = binding.add.switchKarta.isChecked
 
@@ -372,15 +374,15 @@ class AddActivity : AppCompatActivity() {
             .setIcon(R.drawable.ringing32)
             .setPositiveButton("Добавить") { dialog, which ->
                 val cachAddInt = cashAddString.toInt()
-                val cash = Cash(cachAddInt, card, data)
+                val cash = User.Cash(cachAddInt, card, data)
 
                 onCashAdded(cash) // Передаем созданный объект через callback
 
-                *//* showCustomToastStandard(
+                /* showCustomToastStandard(
                     context,
                     "Принято",
                     R.drawable.outline_add_alert_24
-                )*//*
+                )*/
             }
             .setNegativeButton("Отмена") { dialog, which ->
                 dialog.dismiss()
@@ -388,7 +390,7 @@ class AddActivity : AppCompatActivity() {
                 showCustomToastStandard(context, "Нет так нет", R.drawable.ringing32)
             }
             .show()
-    }*/
+    }
 
 
 

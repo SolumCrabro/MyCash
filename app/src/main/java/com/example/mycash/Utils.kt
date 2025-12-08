@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat.startActivity
 import com.example.mycash.User.Cash
+import com.example.mycash.User.Data
 import com.example.mycash.User.Revision
 import com.example.mycash.User.SalaryChange
 import com.example.mycash.databinding.ActivityMainBinding
@@ -251,6 +252,15 @@ fun convertingStringToDate(dateString: String): User.Data? {
     return Data(year, month, day)
 } //Определяет текущую дату*/
 
+fun textToData(text: String): Data {
+    val data = text.split('.')
+    val day = data[0].toInt()
+    val month = data[1].toInt()
+    val year = data[2].toInt()
+
+    val result = Data(year, month, day)
+    return result
+} // Преобразует текст в дату
 
 
 

@@ -28,25 +28,26 @@ class SpisokActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val user: User? = loadUserFromJson("user")
-        val cash = User.Cash(200,true, User.Data(2025,8,25))
-        user?.listCash?.add(cash)
+        val user = loadFromFile(this)
 
         user?.listCash?.let { initRecyclerViewSpisok(it) }
 
 
 
 
-/*binding.apply {
-    fullCashTextView.text = listCash.sumOf { it.sum }.toString() + " $"
-    dataVerificationTextView.text = if (startDataSalary != null) {
-        "${startDataSalary.dayOfMonth}.${startDataSalary.month}.${startDataSalary.year}"
-    } else {
+binding.apply {
+    fullCashTextView.text = user?.listCash?.sumOf { it.sum }.toString() + " $"
+    dataVerificationTextView.text = if (user?.revisions.isNullOrEmpty()) {
         "Дата не указана"
+    } else {
+        "${user.revisions.last().date.dayOfMonth}.${user.revisions.last().date.month}.${user.revisions.last().date.year}"
     }
-mountSalaryTextView.text = startDataSalary?.whatMouth() ?: "Месяц не указан"
+mountSalaryTextView.text = if (user?.revisions.isNullOrEmpty())
+    "Месяц не указан"
+else
+    user.revisions.last().periodRevision.whatMouth()
 
-}*/
+}
 
 
 /*binding.textViewSpisokProverka.text = listCash.size.toString()*/
