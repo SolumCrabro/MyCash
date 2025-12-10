@@ -100,7 +100,7 @@ class AddActivity : AppCompatActivity() {
                                 binding.textViewAddProverka.setText(user?.listCash?.size.toString())
                                 showCustomToastStandard(
                                     it.context,
-                                    "${user?.listCash?.size.toString()}",
+                                    " Средства добавлены! (${user?.listCash?.size.toString()})",
                                     R.drawable.ringing32
                                 )
                             },
@@ -108,7 +108,7 @@ class AddActivity : AppCompatActivity() {
                                 // Действия при отмене
                                 showCustomToastStandard(
                                     context = it.context,
-                                    "Отмена",
+                                    "  Отмена",
                                     R.drawable.warning32
                                 )
                             }
@@ -117,7 +117,7 @@ class AddActivity : AppCompatActivity() {
                     } else {
                         showCustomToastStandard(
                             context = it.context,
-                            "Введены не все данные!",
+                            "  Введены не все данные!",
                             R.drawable.negative32
                         )
 
@@ -127,6 +127,7 @@ class AddActivity : AppCompatActivity() {
 
 
                     binding.add.addCashTextView.text.clear()
+                binding.add.textView2.setText("")
 
 
 
@@ -135,7 +136,7 @@ class AddActivity : AppCompatActivity() {
 
             binding.vvodPreview.uppBcardView.setOnClickListener {
                 binding.apply {
-                    uppBcardViewClick()
+                    uppBcardViewClick(user,this@AddActivity)
 
                 }
             } // Увеличение зп
@@ -176,7 +177,7 @@ class AddActivity : AppCompatActivity() {
 
     }
 
-    fun uppBcardViewClick() {   //Увеличение зп
+    fun uppBcardViewClick(user: User?, context: Context) {   //Увеличение зп
         backClick()
 
         binding.apply {
@@ -187,22 +188,28 @@ class AddActivity : AppCompatActivity() {
             back.root.visibility = View.VISIBLE
 
             textViewLogo.text = "Увеличение ЗП"
+/*var uppInfo = user?.let { salaryChangeToUppSalaryInfo(it.salaryChanges) }
+            uppInfo?.let { upp.uppTextViewInfo.text = it.joinToString(separator = "\n") }*/
+var uppInfo = user?.let { listToString(it.salaryChanges) }
+            upp.uppTextViewInfo.text = uppInfo
 
 
             setupMaterialDropdownUpp()
-            upp.radioButtonProshliyYearUpp.setOnClickListener {
-                upp.radioButtonProshliyYearUpp.isChecked
+            upp.radioButtonBuduyshiyYearUpp.setOnClickListener {
+                upp.radioButtonBuduyshiyYearUpp.isChecked
                 upp.radioButtonTekuschiyYearUpp.isChecked = false
                 upp.yearUppTextView.text = whatYearRadioButtonUpp().toString()
             }
             upp.radioButtonTekuschiyYearUpp.setOnClickListener {
                 upp.radioButtonTekuschiyYearUpp.isChecked
-                upp.radioButtonProshliyYearUpp.isChecked = false
+                upp.radioButtonBuduyshiyYearUpp.isChecked = false
                 upp.yearUppTextView.text = whatYearRadioButtonUpp().toString()
             }
             upp.newSalaryEditTextNumber.addTextChangedListener(object : TextWatcher {
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+
                     upp.newSalaryUppTextView.text = s
+
                 }
 
                 override fun beforeTextChanged(
@@ -216,6 +223,7 @@ class AddActivity : AppCompatActivity() {
                 override fun afterTextChanged(s: Editable?) {}
             }
             )
+
             upp.newSalaryEditTextNumber.setOnEditorActionListener { _, actionId, event ->  //Скрытие клавиатуры
                 if (actionId == EditorInfo.IME_ACTION_DONE ||
                     actionId == EditorInfo.IME_ACTION_SEARCH ||
@@ -226,9 +234,7 @@ class AddActivity : AppCompatActivity() {
                     // Скрываем клавиатуру
                     hideKeyboard()
 
-                    // Дополнительно: можно выполнить какие-то действия с введённым текстом
-                    val enteredText = upp.newSalaryEditTextNumber.text.toString()
-                    // Например, сохранить данные или выполнить валидацию
+
 
                     true // Событие обработано
                 } else {
@@ -236,33 +242,52 @@ class AddActivity : AppCompatActivity() {
                 }
             }
 
+
             upp.adUppButton.setOnClickListener {
+                val user = user
                 if (upp.monthUppTextView.text.isNotEmpty() &&
                     upp.yearUppTextView.text.isNotEmpty() &&
-                    upp.newSalaryUppTextView.text.isNotEmpty()
+                    upp.newSalaryUppTextView.text.isNotEmpty()&&
+                    user != null
                 ) {
-                    val newSumm = upp.newSalaryUppTextView.text.toString().toInt()
+
+                    val newSum = upp.newSalaryUppTextView.text.toString().toInt()
                     val newYear = upp.yearUppTextView.text.toString().toInt()
-
-
-
-
-
-                    showCustomToastStandard(
-                        context = it.context,
-                        message = "Увеличение ЗП выполнено",
-                        iconRes = R.drawable.check32
+                    val newMonth = monthStringToInt(
+                        upp.monthUppTextView.text.toString()
                     )
+                    val data = getNowDate()
 
-                } else
-                    showCustomToastStandard(
-                        context = it.context,
-                        message = "Не все поля заполнены",
-                        iconRes = R.drawable.negative32
-                    )
+
+                    if (newMonth != 0){
+                        val periodSalaryChange = User.MonthAndYear(newMonth,newYear)
+                        val salaryChanges =  User.SalaryChange(newSum,periodSalaryChange,data)
+                        user.salaryChanges.add(salaryChanges)
+                        saveToFile(context,user)
+
+                        uppInfo = listToString(user.salaryChanges)
+                        upp.uppTextViewInfo.text = uppInfo
+                        upp.newSalaryEditTextNumber.text.clear()
+
+                        showCustomToastStandard(
+                            context = it.context,
+                            message = "Увеличение ЗП выполнено",
+                            iconRes = R.drawable.check32
+                        )
+                    }
+
+                    else
+                        showCustomToastStandard(
+                            context = it.context,
+                            message = "Не все поля заполнены",
+                            iconRes = R.drawable.negative32
+                        )
+
+                }
             }
         }
     }
+
 
     fun refreshBcardViewClick() {   //Сверка зп
         backClick()
@@ -486,8 +511,8 @@ class AddActivity : AppCompatActivity() {
         var year = 0
         val data: User.Data = getNowDate()
 
-        if (binding.upp.radioButtonProshliyYearUpp.isChecked)
-            year = data.year - 1
+        if (binding.upp.radioButtonBuduyshiyYearUpp.isChecked)
+            year = data.year +1
         else if (binding.upp.radioButtonTekuschiyYearUpp.isChecked)
             year = data.year
         return year

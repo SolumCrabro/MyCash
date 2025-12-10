@@ -29,7 +29,8 @@ data class User(
 
     data class SalaryChange(   // Увеличение зарплаты
         val newSalary: Int,
-        val periodSalaryChange: MonthAndYear
+        val periodSalaryChange: MonthAndYear,
+        val data: Data
     )
 
     data class MonthAndYear(  // Дата месяц и год
@@ -135,22 +136,9 @@ data class User(
         val data: Data
     ) : Serializable
 
-    fun monthIntToString(startMonth: Int): String {
-        val result = when (startMonth) {
-            1 -> "Январь"
-            2 -> "Февраль"
-            3 -> "Март"
-            4 -> "Апрель"
-            5 -> "Май"
-            6 -> "Июнь"
-            7 -> "Июль"
-            8 -> "Август"
-            9 -> "Сентябрь"
-            10 -> "Октябрь"
-            11 -> "Ноябрь"
-            12 -> "Декабрь"
-            else -> "Ошибка"
-        }
-        return result
-    }
+    data class UppSalaryInfo(
+        val salary: String,
+        val month : String,
+        val year: String,
+        val data: String)
 }

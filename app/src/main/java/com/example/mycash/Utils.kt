@@ -241,7 +241,7 @@ fun convertingStringToDate(dateString: String): User.Data? {
 } // приобразует строку в Data или null
 
 
-/*fun getNowDate(): Data {
+fun getNowDate(): Data {
     val now = Date()
     val formatter = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
     val dateString = formatter.format(now)
@@ -250,7 +250,7 @@ fun convertingStringToDate(dateString: String): User.Data? {
     val month = parts[1].toInt()
     val year = parts[2].toInt()
     return Data(year, month, day)
-} //Определяет текущую дату*/
+} //Определяет текущую дату
 
 fun textToData(text: String): Data {
     val data = text.split('.')
@@ -261,6 +261,58 @@ fun textToData(text: String): Data {
     val result = Data(year, month, day)
     return result
 } // Преобразует текст в дату
+
+
+fun monthStringToInt(month: String): Int{
+    val result = when (month) {
+        "Январь" -> 1
+        "Февраль" -> 2
+        "Март" -> 3
+        "Апрель" -> 4
+        "Май" -> 5
+        "Июнь" -> 6
+        "Июль"-> 7
+        "Август" -> 8
+        "Сентябрь" -> 9
+        "Октябрь" -> 10
+        "Ноябрь" ->  11
+        "Декабрь" -> 12
+        else -> 0
+    }
+    return result
+}
+
+fun salaryChangeToUppSalaryInfo(listSalaryCh: MutableList<SalaryChange>): List<User.UppSalaryInfo>{
+    var salary = ""
+    var month = ""
+    var year = ""
+    var data = getNowDate()
+
+    val listUppInfo = mutableListOf<User.UppSalaryInfo>()
+    if (listSalaryCh.isNotEmpty())
+    for (list in listSalaryCh){
+    salary = "Зп: ${list.newSalary}"
+        month = list.periodSalaryChange.whatMouth()
+        year = list.periodSalaryChange.year.toString()
+        var uppSalaryInfo = User.UppSalaryInfo(salary,month,year,data.dataToString())
+        listUppInfo.add(uppSalaryInfo)
+    }
+    return listUppInfo
+}
+
+fun  listToString(list: List<SalaryChange>): String{
+
+    var str = ""
+    for (l in list){
+        str += "------------------------------\n"
+        str += "Повышение зарплаты: \n ${l.data.dataToString()} \n "
+        str += "${l.newSalary.toString()} $\n"
+        str += l.periodSalaryChange.whatMouth()
+        str += "   ${l.periodSalaryChange.year.toString()}\n"
+        str += "------------------------------\n"
+    }
+    return str
+}
 
 
 
