@@ -6,4 +6,5 @@
     <color name="fon_button2">#4A6EB8</color>
     <color name="rowupp">#53BA57</color>
     <color name="rowdoun">#F06292</color>
+    <color name="colorOff">#00FFFFFF</color>
 </resources>

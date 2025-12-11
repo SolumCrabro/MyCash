@@ -282,7 +282,7 @@ fun monthStringToInt(month: String): Int{
     return result
 }
 
-fun salaryChangeToUppSalaryInfo(listSalaryCh: MutableList<SalaryChange>): List<User.UppSalaryInfo>{
+/*fun salaryChangeToUppSalaryInfo(listSalaryCh: MutableList<SalaryChange>): List<User.UppSalaryInfo>{
     var salary = ""
     var month = ""
     var year = ""
@@ -298,14 +298,14 @@ fun salaryChangeToUppSalaryInfo(listSalaryCh: MutableList<SalaryChange>): List<U
         listUppInfo.add(uppSalaryInfo)
     }
     return listUppInfo
-}
+}*/
 
-fun  listToString(list: List<SalaryChange>): String{
+fun  listToStringUpp(list: List<SalaryChange>): String{
 
     var str = ""
     for (l in list){
         str += "------------------------------\n"
-        str += "Повышение зарплаты: \n ${l.data.dataToString()} \n "
+        str += "Повышение зарплаты № ${l.count} \n ${l.data.dataToString()} \n "
         str += "${l.newSalary.toString()} $\n"
         str += l.periodSalaryChange.whatMouth()
         str += "   ${l.periodSalaryChange.year.toString()}\n"
@@ -314,6 +314,19 @@ fun  listToString(list: List<SalaryChange>): String{
     return str
 }
 
+
+fun  listToStringRefresh(list: List<Revision>): String{
+
+    var str = ""
+    for (l in list){
+        str += "------------------------------\n"
+        str += "Ревизия № ${l.count} \n ${l.date.dataToString()} \n "
+        str += "Закрыли : ${l.periodRevision.whatMouth()}"
+        str += "   ${l.periodRevision.year.toString()}\n"
+        str += "------------------------------\n"
+    }
+    return str
+}
 
 
 

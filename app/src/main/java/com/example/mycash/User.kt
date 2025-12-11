@@ -30,7 +30,8 @@ data class User(
     data class SalaryChange(   // Увеличение зарплаты
         val newSalary: Int,
         val periodSalaryChange: MonthAndYear,
-        val data: Data
+        val data: Data,
+        var count: Int = 0
     )
 
     data class MonthAndYear(  // Дата месяц и год
@@ -58,8 +59,8 @@ data class User(
 
     data class Revision( // Ревизия зп
         val date: Data, // дата когда проведена ревизия
-        val periodRevision: MonthAndYear //месяц и год который закрыли в ходе сверки зп
-
+        val periodRevision: MonthAndYear, //месяц и год который закрыли в ходе сверки зп
+        var count: Int = 0
     )
 
     data class Data(

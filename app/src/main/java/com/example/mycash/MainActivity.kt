@@ -34,6 +34,8 @@ class MainActivity : AppCompatActivity() {
             // Переходим на экран регистрации
             startActivity(Intent(this, RegistrationActivity::class.java))
         }
+        binding.profileIncludeMain.nameProfileTextView.text = user?.nameUser
+        user?.let { binding.profileIncludeMain.logoProfileImageView.setImageResource(it.avatar) }
 
 
 

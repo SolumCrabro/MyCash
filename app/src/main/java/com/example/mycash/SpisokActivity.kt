@@ -1,6 +1,4 @@
 package com.example.mycash
-
-import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -9,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.mycash.databinding.ActivitySpisokBinding
 
 class SpisokActivity : AppCompatActivity() {
@@ -31,6 +28,9 @@ class SpisokActivity : AppCompatActivity() {
         val user = loadFromFile(this)
 
         user?.listCash?.let { initRecyclerViewSpisok(it) }
+
+        binding.profileIncludeSpisok.nameProfileTextView.text = user?.nameUser
+        user?.let { binding.profileIncludeSpisok.logoProfileImageView.setImageResource(it.avatar) }
 
 
 

@@ -424,8 +424,8 @@
     <androidx.cardview.widget.CardView
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="24dp"
         android:background="@color/cardview_shadow_end_color"
         app:cardBackgroundColor="@color/cardview_shadow_end_color"
         app:layout_constraintBottom_toTopOf="@+id/cardView5"
