@@ -35,13 +35,12 @@ class RegistrationActivity : AppCompatActivity() {
             showDatePicker(binding.creatingAnAccount.registrationDataTextView, this)
         } // Выбор даты
         binding.creatingAnAccount.registrationButton.setOnClickListener {
-            val user =   checkingRegistrationFields(this.binding)
-            if (user != null)
-            {saveToFile(this,user)
+            val user = checkingRegistrationFields(this.binding)
+            if (user != null) {
+                saveToFile(this, user)
                 toMainActivity()
-            }
-            else
-                Toast.makeText(this,"Ошибка регистрации", Toast.LENGTH_SHORT).show()
+            } else
+                Toast.makeText(this, "Ошибка регистрации", Toast.LENGTH_SHORT).show()
         }
 
     }

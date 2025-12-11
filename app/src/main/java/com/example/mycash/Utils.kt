@@ -178,7 +178,12 @@ fun checkingRegistrationFields(b: ActivityRegistrationBinding): User? {
     val userPassword: String = b.creatingAnAccount.registrationUserPasswordEditText.text.toString()
 
     val startPeriod =
-        dataRegistration?.let { User.MonthAndYear(b.creatingAnAccount.monthPicker.value -1, it.year) }
+        dataRegistration?.let {
+            User.MonthAndYear(
+                b.creatingAnAccount.monthPicker.value - 1,
+                it.year
+            )
+        }
 
     val startSalaryString = b.creatingAnAccount.registrationSalaryEditText.text.toString()
 
@@ -263,7 +268,7 @@ fun textToData(text: String): Data {
 } // Преобразует текст в дату
 
 
-fun monthStringToInt(month: String): Int{
+fun monthStringToInt(month: String): Int {
     val result = when (month) {
         "Январь" -> 1
         "Февраль" -> 2
@@ -271,11 +276,11 @@ fun monthStringToInt(month: String): Int{
         "Апрель" -> 4
         "Май" -> 5
         "Июнь" -> 6
-        "Июль"-> 7
+        "Июль" -> 7
         "Август" -> 8
         "Сентябрь" -> 9
         "Октябрь" -> 10
-        "Ноябрь" ->  11
+        "Ноябрь" -> 11
         "Декабрь" -> 12
         else -> 0
     }
@@ -300,10 +305,10 @@ fun monthStringToInt(month: String): Int{
     return listUppInfo
 }*/
 
-fun  listToStringUpp(list: List<SalaryChange>): String{
+fun listToStringUpp(list: List<SalaryChange>): String {
 
     var str = ""
-    for (l in list){
+    for (l in list) {
         str += "------------------------------\n"
         str += "Повышение зарплаты № ${l.count} \n ${l.data.dataToString()} \n "
         str += "${l.newSalary.toString()} $\n"
@@ -315,10 +320,10 @@ fun  listToStringUpp(list: List<SalaryChange>): String{
 }
 
 
-fun  listToStringRefresh(list: List<Revision>): String{
+fun listToStringRefresh(list: List<Revision>): String {
 
     var str = ""
-    for (l in list){
+    for (l in list) {
         str += "------------------------------\n"
         str += "Ревизия № ${l.count} \n ${l.date.dataToString()} \n "
         str += "Закрыли : ${l.periodRevision.whatMouth()}"

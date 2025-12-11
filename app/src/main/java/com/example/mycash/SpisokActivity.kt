@@ -1,4 +1,5 @@
 package com.example.mycash
+
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -35,22 +36,22 @@ class SpisokActivity : AppCompatActivity() {
 
 
 
-binding.apply {
-    fullCashTextView.text = user?.listCash?.sumOf { it.sum }.toString() + " $"
-    dataVerificationTextView.text = if (user?.revisions.isNullOrEmpty()) {
-        "Дата не указана"
-    } else {
-        "${user.revisions.last().date.dayOfMonth}.${user.revisions.last().date.month}.${user.revisions.last().date.year}"
-    }
-mountSalaryTextView.text = if (user?.revisions.isNullOrEmpty())
-    "Месяц не указан"
-else
-    user.revisions.last().periodRevision.whatMouth()
+        binding.apply {
+            fullCashTextView.text = user?.listCash?.sumOf { it.sum }.toString() + " $"
+            dataVerificationTextView.text = if (user?.revisions.isNullOrEmpty()) {
+                "Дата не указана"
+            } else {
+                "${user.revisions.last().date.dayOfMonth}.${user.revisions.last().date.month}.${user.revisions.last().date.year}"
+            }
+            mountSalaryTextView.text = if (user?.revisions.isNullOrEmpty())
+                "Месяц не указан"
+            else
+                user.revisions.last().periodRevision.whatMouth()
 
-}
+        }
 
 
-/*binding.textViewSpisokProverka.text = listCash.size.toString()*/
+        /*binding.textViewSpisokProverka.text = listCash.size.toString()*/
 
         binding.homeButton.setOnClickListener {
             val intent = android.content.Intent(this, MainActivity::class.java)
@@ -65,17 +66,18 @@ else
 
 
     }
-private fun initRecyclerViewSpisok(listCash: List<User.Cash> ) {
-    binding.apply {
-        recyclerViewSpisok.layoutManager = LinearLayoutManager(this@SpisokActivity)
-        recyclerViewSpisok.adapter = spisokAdapter
-        spisokAdapter.listCash.addAll(listCash)
-        spisokAdapter.notifyDataSetChanged()
-        if (listCash.isNotEmpty()) {
-            recyclerViewSpisok.scrollToPosition(listCash.size - 1) // Прокручиваем к последнему элементу
+
+    private fun initRecyclerViewSpisok(listCash: List<User.Cash>) {
+        binding.apply {
+            recyclerViewSpisok.layoutManager = LinearLayoutManager(this@SpisokActivity)
+            recyclerViewSpisok.adapter = spisokAdapter
+            spisokAdapter.listCash.addAll(listCash)
+            spisokAdapter.notifyDataSetChanged()
+            if (listCash.isNotEmpty()) {
+                recyclerViewSpisok.scrollToPosition(listCash.size - 1) // Прокручиваем к последнему элементу
+            }
         }
     }
-}
 }
 
 

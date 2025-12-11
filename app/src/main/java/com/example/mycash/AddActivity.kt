@@ -69,13 +69,16 @@ class AddActivity : AppCompatActivity() {
             binding.apply {
                 addBCardViewClick()
                 backClick()
-                add.calendarView.setOnDateChangeListener { view, year, month, dayOfMonth ->
-                    val yearInt = year
-                    val montInt = month + 1
-                    val dayInt = dayOfMonth
-
-                    add.textView2.text = "${dayInt}.${montInt}.${yearInt}"
+                add.calendarAddCardView.setOnClickListener {
+                    showDatePicker(add.textView2, this@AddActivity)
                 }
+                /* add.calendarView.setOnDateChangeListener { view, year, month, dayOfMonth ->
+                     val yearInt = year
+                     val montInt = month + 1
+                     val dayInt = dayOfMonth
+
+                     add.textView2.text = "${dayInt}.${montInt}.${yearInt}"
+                 }*/
                 binding.add.switchKarta.setOnClickListener {
                     if (binding.add.switchKarta.isChecked)
                         binding.add.switchKarta.trackTintList = ColorStateList.valueOf(Color.GREEN)
@@ -144,7 +147,7 @@ class AddActivity : AppCompatActivity() {
 
         binding.vvodPreview.refreshBcardView.setOnClickListener() {
             binding.apply {
-                refreshBcardViewClick(user,this@AddActivity)
+                refreshBcardViewClick(user, this@AddActivity)
 
 
             }
@@ -173,6 +176,7 @@ class AddActivity : AppCompatActivity() {
             upp.root.visibility = View.GONE
             add.root.visibility = View.VISIBLE
             back.root.visibility = View.VISIBLE
+            add.calendarView.visibility = View.GONE
             textViewLogo.text = "ДОБАВЛЕНИЕ СРЕДСТВ"
         }
 
@@ -306,7 +310,7 @@ class AddActivity : AppCompatActivity() {
             back.root.visibility = View.VISIBLE
             refresh.calendarView.visibility = View.GONE
             textViewLogo.text = "СВЕРКА ЗП"
-var refteshInfo = user?.let { listToStringRefresh(it.revisions) }
+            var refteshInfo = user?.let { listToStringRefresh(it.revisions) }
             refresh.refreshInfoTextView.text = refteshInfo
 
 
@@ -345,7 +349,7 @@ var refteshInfo = user?.let { listToStringRefresh(it.revisions) }
                     val newMonth = monthStringToInt(refresh.monthRefreshTextView.text.toString())
                     val newYear = refresh.yearRefreshTextView.text.toString().toInt()
 
-                    if (newMonth != 0){
+                    if (newMonth != 0) {
                         val periodRevision = User.MonthAndYear(newMonth, newYear)
                         var count = 0
                         if (user.revisions.isNotEmpty())
@@ -367,8 +371,7 @@ var refteshInfo = user?.let { listToStringRefresh(it.revisions) }
                             iconRes = R.drawable.check32
                         )
 
-                    }
-                    else
+                    } else
                         showCustomToastStandard(
                             context = it.context,
                             message = "Не все поля заполнены",

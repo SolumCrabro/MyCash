@@ -23,7 +23,15 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
-                app:cardCornerRadius="30dp">
+                android:animateLayoutChanges="false"
+                android:animationCache="false"
+                android:clickable="false"
+                app:cardBackgroundColor="#16666665"
+                app:cardCornerRadius="30dp"
+                app:cardElevation="0dp"
+                app:cardMaxElevation="0dp"
+                app:cardPreventCornerOverlap="true"
+                app:cardUseCompatPadding="false">
 
                 <ImageView
                     android:id="@+id/logoProfileImageView"

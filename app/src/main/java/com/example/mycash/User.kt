@@ -37,7 +37,7 @@ data class User(
     data class MonthAndYear(  // Дата месяц и год
         val month: Int,
         val year: Int
-    ){
+    ) {
         fun whatMouth(): String {
             return when (month) {
                 1 -> "Январь"
@@ -139,7 +139,8 @@ data class User(
 
     data class UppSalaryInfo(
         val salary: String,
-        val month : String,
+        val month: String,
         val year: String,
-        val data: String)
+        val data: String
+    )
 }
