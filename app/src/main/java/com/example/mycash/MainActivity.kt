@@ -36,9 +36,18 @@ class MainActivity : AppCompatActivity() {
         }
         binding.profileIncludeMain.nameProfileTextView.text = user?.nameUser
         user?.let { binding.profileIncludeMain.logoProfileImageView.setImageResource(it.avatar) }
+        val dataUi = getNowDate()
+
+        binding.apply {
+            if (user != null) {
+
+                tablOstatok.text = "Предстоит посчитать"
+                tablZarplata.text = user.startSalary.toString()
+                tablMount.text = dataUi.whatMouth()
+            }
 
 
-
+        }
 
 
 

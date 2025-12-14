@@ -14,9 +14,12 @@ data class User(
     val avatar: Int, // Аватарка
     val nameUser: String, // Имя пользователя
     val password: String, // Пароль пользователя
-    val startPeriod: MonthAndYear, // Месяц и год с которого начинаеться учет
+    var startPeriod: MonthAndYear, // Месяц и год с которого начинаеться учет
     val dataRegistration: Data, //Дата регистрации (текущая)
-    val startSalary: Int, // Зарплата при регистрации
+    var startSalary: Int, // Зарплата при регистрации
+    var countSalaryChange: Int = 0,
+    var countRevisions: Int = 0,
+
 
     val listCash: MutableList<Cash> = mutableListOf(), // Список внесенных средств
 
@@ -31,13 +34,33 @@ data class User(
         val newSalary: Int,
         val periodSalaryChange: MonthAndYear,
         val data: Data,
-        var count: Int = 0
     )
 
     data class MonthAndYear(  // Дата месяц и год
         val month: Int,
         val year: Int
-    ) {
+    ) : Comparable<MonthAndYear>{
+
+        fun getMonthsBetween(start: MonthAndYear, end: MonthAndYear): List<MonthAndYear> {
+
+            require(start <= end) { "Начальная дата должна быть раньше или равна конечной" }
+
+            val result = mutableListOf<MonthAndYear>()
+
+            var current = start
+
+            while (current <= end) {
+                result.add(current)
+                current = current.nextMonth()
+            }
+
+            return result
+        }
+
+         fun nextMonth(): MonthAndYear {
+            return if (month == 12) MonthAndYear(1, year + 1)
+            else MonthAndYear(month + 1, year)}
+
         fun whatMouth(): String {
             return when (month) {
                 1 -> "Январь"
@@ -55,12 +78,15 @@ data class User(
                 else -> "Ошибка"
             }
         } //Определяет месяц по номеру
+
+        override fun compareTo(other: MonthAndYear): Int {
+            TODO("Not yet implemented")
+        }
     }
 
     data class Revision( // Ревизия зп
         val date: Data, // дата когда проведена ревизия
         val periodRevision: MonthAndYear, //месяц и год который закрыли в ходе сверки зп
-        var count: Int = 0
     )
 
     data class Data(
@@ -70,7 +96,7 @@ data class User(
     ) : Serializable {
 
 
-        fun monthsBetween(oneDate: Data, secondDate: Data): Int {
+        fun monthsBetween(oneDate: MonthAndYear, secondDate: MonthAndYear): Int {
             val startYear = oneDate.year
             val startMonth = oneDate.month
             val endYear = secondDate.year

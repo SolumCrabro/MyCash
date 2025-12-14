@@ -207,6 +207,8 @@ fun checkingRegistrationFields(b: ActivityRegistrationBinding): User? {
                 startPeriod,
                 dataRegistration,
                 startSalaryInt,
+                0,
+                0,
                 listCash,
                 salaryChanges,
                 revisions
@@ -310,7 +312,7 @@ fun listToStringUpp(list: List<SalaryChange>): String {
     var str = ""
     for (l in list) {
         str += "------------------------------\n"
-        str += "Повышение зарплаты № ${l.count} \n ${l.data.dataToString()} \n "
+        str += "Повышение зарплаты № ${list.size} \n ${l.data.dataToString()} \n "
         str += "${l.newSalary.toString()} $\n"
         str += l.periodSalaryChange.whatMouth()
         str += "   ${l.periodSalaryChange.year.toString()}\n"
@@ -325,7 +327,7 @@ fun listToStringRefresh(list: List<Revision>): String {
     var str = ""
     for (l in list) {
         str += "------------------------------\n"
-        str += "Ревизия № ${l.count} \n ${l.date.dataToString()} \n "
+        str += "Ревизия № ${list.size} \n ${l.date.dataToString()} \n "
         str += "Закрыли : ${l.periodRevision.whatMouth()}"
         str += "   ${l.periodRevision.year.toString()}\n"
         str += "------------------------------\n"

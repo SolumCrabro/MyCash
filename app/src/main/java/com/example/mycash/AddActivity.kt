@@ -249,6 +249,7 @@ class AddActivity : AppCompatActivity() {
 
 
             upp.adUppButton.setOnClickListener {
+                var count = 0
                 val user = user
                 if (upp.monthUppTextView.text.isNotEmpty() &&
                     upp.yearUppTextView.text.isNotEmpty() &&
@@ -267,15 +268,11 @@ class AddActivity : AppCompatActivity() {
                     if (newMonth != 0) {
 
                         val periodSalaryChange = User.MonthAndYear(newMonth, newYear)
-                        var count = 0
-                        if (user.salaryChanges.isNotEmpty())
-                            count = user.salaryChanges.last().count
-                        else
-                            count = 0
-                        count++
                         val salaryChanges =
-                            User.SalaryChange(newSum, periodSalaryChange, data, count)
+                            User.SalaryChange(newSum, periodSalaryChange, data)
                         user.salaryChanges.add(salaryChanges)
+                        count = user.salaryChanges.size
+                        user.countSalaryChange = count
                         saveToFile(context, user)
 
                         uppInfo = listToStringUpp(user.salaryChanges)
@@ -339,6 +336,7 @@ class AddActivity : AppCompatActivity() {
 
 
             refresh.adRefreshButton.setOnClickListener {
+                var count = 0
                 val user = user
                 if (refresh.dateRefreshTextView.text.isNotEmpty() &&
                     refresh.monthRefreshTextView.text.isNotEmpty() &&
@@ -351,15 +349,11 @@ class AddActivity : AppCompatActivity() {
 
                     if (newMonth != 0) {
                         val periodRevision = User.MonthAndYear(newMonth, newYear)
-                        var count = 0
-                        if (user.revisions.isNotEmpty())
-                            count = user.revisions.last().count
-                        else
-                            count = 0
-                        count++
                         val revision =
-                            User.Revision(newData, periodRevision, count)
+                            User.Revision(newData, periodRevision)
                         user.revisions.add(revision)
+                        count = user.revisions.size
+                        user.countRevisions = count
                         saveToFile(context, user)
 
                         refresh.refreshInfoTextView.text = listToStringRefresh(user.revisions)
