@@ -44,6 +44,7 @@ class MainActivity : AppCompatActivity() {
                 tablOstatok.text = "Предстоит посчитать"
                 tablZarplata.text = user.startSalary.toString()
                 tablMount.text = dataUi.whatMouth()
+                tablCheked.text = "#"
             }
 
 
