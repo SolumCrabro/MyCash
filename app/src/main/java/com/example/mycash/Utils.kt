@@ -335,5 +335,16 @@ fun listToStringRefresh(list: List<Revision>): String {
     return str
 }
 
+fun getNowDateAsUserData(): User.Data {
+    val now = Date()
+    val formatter = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+    val dateString = formatter.format(now)
+    val parts = dateString.split(".")
+    val day = parts[0].toInt()
+    val month = parts[1].toInt()
+    val year = parts[2].toInt()
+    return User.Data(year, month, day)
+}
+
 
 

@@ -36,15 +36,11 @@ class MainActivity : AppCompatActivity() {
         }
         binding.profileIncludeMain.nameProfileTextView.text = user?.nameUser
         user?.let { binding.profileIncludeMain.logoProfileImageView.setImageResource(it.avatar) }
-        val dataUi = getNowDate()
+        val dataUi = getNowDateAsUserData()
 
         binding.apply {
             if (user != null) {
-
-                tablOstatok.text = "Предстоит посчитать"
-                tablZarplata.text = user.startSalary.toString()
-                tablMount.text = dataUi.whatMouth()
-                tablCheked.text = "#"
+                populateTable(user)
             }
 
 
@@ -70,7 +66,114 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
     }
+    // Функция для получения зарплаты на конкретный месяц
+    private fun getSalaryForMonth(user: User, targetMonth: User.MonthAndYear): Int {
+        // Начинаем с базовой зарплаты
+        var currentSalary = user.startSalary
 
+        // Фильтруем повышения зарплаты, которые действуют до целевого месяца
+        val applicableSalaryChanges = user.salaryChanges.filter { salaryChange ->
+            val changeMonth = salaryChange.periodSalaryChange
+            // Повышение действует если месяц/год изменения <= целевого месяца
+            changeMonth.year < targetMonth.year ||
+                    (changeMonth.year == targetMonth.year && changeMonth.month <= targetMonth.month)
+        }
+
+        // Если есть повышения, берем последнее (самое актуальное)
+        applicableSalaryChanges.maxByOrNull {
+            it.periodSalaryChange.year * 12 + it.periodSalaryChange.month
+        }?.let { latestChange ->
+            currentSalary = latestChange.newSalary
+        }
+
+        return currentSalary
+    }
+
+    // Функция для получения остатка на конкретный месяц
+    private fun getBalanceForMonth(user: User, targetMonth: User.MonthAndYear): Int {
+        // Получаем список всех месяцев от startPeriod до targetMonth
+        val allMonths = user.startPeriod.getMonthsBetween(user.startPeriod, targetMonth)
+
+        var totalBalance = 0
+
+        // 1. Суммируем все поступления до targetMonth включительно
+        val cashUntilMonth = user.listCash.filter { cash ->
+            cash.data.year < targetMonth.year ||
+                    (cash.data.year == targetMonth.year && cash.data.month <= targetMonth.month)
+        }
+        val totalIncome = cashUntilMonth.sumOf { it.sum }
+
+        // 2. Вычитаем зарплаты за все месяцы до targetMonth включительно
+        for (month in allMonths) {
+            val monthSalary = getSalaryForMonth(user, month)
+            totalBalance += totalIncome // добавляем доход
+            totalBalance -= monthSalary // вычитаем зарплату за месяц
+        }
+
+        return totalBalance
+    }
+
+    // Функция для получения иконки проверки
+    private fun getCheckIcon(balance: Int, salary: Int): String {
+        return if (balance >= salary) "✓" else "✗"
+    }
+
+    // Функция для получения месяца со сдвигом
+    private fun getMonthWithOffset(currentDate: User.Data, offset: Int): User.MonthAndYear {
+        var targetMonth = currentDate.month - offset
+        var targetYear = currentDate.year
+
+        while (targetMonth < 1) {
+            targetMonth += 12
+            targetYear -= 1
+        }
+
+        return User.MonthAndYear(targetMonth, targetYear)
+    }
+
+    // Основная функция для заполнения таблицы
+    private fun populateTable(user: User) {
+        val currentDate = getNowDate()
+
+        // Массив сдвигов: 0 - текущий, 1 - предыдущий, и т.д.
+        val offsets = listOf(0, 1, 2, 3)
+
+        offsets.forEachIndexed { index, offset ->
+            val targetMonth = getMonthWithOffset(currentDate, offset)
+
+            val salary = getSalaryForMonth(user, targetMonth)
+            val balance = getBalanceForMonth(user, targetMonth)
+            val checkIcon = getCheckIcon(balance, salary)
+            val monthName = targetMonth.whatMouth()
+
+            when (index) {
+                0 -> { // Текущий месяц
+                    binding.tablMount.text = monthName
+                    binding.tablZarplata.text = salary.toString()
+                    binding.tablOstatok.text = balance.toString()
+                    binding.tablCheked.text = checkIcon
+                }
+                1 -> { // -1 месяц
+                    binding.tablMountMinus1.text = monthName
+                    binding.tablZarplataMinus1.text = salary.toString()
+                    binding.tablOstatokMinus1.text = balance.toString()
+                    binding.tablChekedMinus1.text = checkIcon
+                }
+                2 -> { // -2 месяца
+                    binding.tablMountMinus2.text = monthName
+                    binding.tablZarplataMinus2.text = salary.toString()
+                    binding.tablOstatokMinus2.text = balance.toString()
+                    binding.tablChekedMinus2.text = checkIcon
+                }
+                3 -> { // -3 месяца
+                    binding.tablMountMinus3.text = monthName
+                    binding.tablZarplataMinus3.text = salary.toString()
+                    binding.tablOstatokMinus3.text = balance.toString()
+                    binding.tablChekedMinus3.text = checkIcon
+                }
+            }
+        }
+    }
 
 }
 
