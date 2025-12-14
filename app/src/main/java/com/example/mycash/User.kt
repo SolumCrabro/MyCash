@@ -34,12 +34,13 @@ data class User(
         val newSalary: Int,
         val periodSalaryChange: MonthAndYear,
         val data: Data,
-    )
+    ) : Serializable
 
     data class MonthAndYear(  // Дата месяц и год
         val month: Int,
         val year: Int
     ) : Comparable<MonthAndYear>{
+
 
         fun getMonthsBetween(start: MonthAndYear, end: MonthAndYear): List<MonthAndYear> {
 
@@ -79,8 +80,11 @@ data class User(
             }
         } //Определяет месяц по номеру
 
-        override fun compareTo(other: MonthAndYear): Int {
-            TODO("Not yet implemented")
+        override fun compareTo(other: MonthAndYear): Int {  if (this.year != other.year) {
+            return this.year - other.year
+        }
+            // Если годы равны, сравниваем месяцы
+            return this.month - other.month
         }
     }
 

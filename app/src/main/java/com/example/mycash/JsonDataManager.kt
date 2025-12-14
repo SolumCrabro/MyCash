@@ -1,8 +1,10 @@
 package com.example.mycash
 
 import android.content.Context
+import android.util.Log
 import android.widget.Toast
 import com.google.gson.Gson
+import com.google.gson.GsonBuilder
 import com.google.gson.JsonSyntaxException
 import java.io.FileNotFoundException
 
@@ -20,10 +22,17 @@ fun saveToFile(context: Context, user: User) {
 }
 
 fun loadUserFromJson(json: String): User? {
-    val gson = Gson()
     return try {
+        // Создаем Gson с безопасной конфигурацией
+        val gson = GsonBuilder()
+            .setLenient() // Более лояльный парсинг
+            .create()
         gson.fromJson(json, User::class.java)
     } catch (e: JsonSyntaxException) {
+        Log.e("JSON", "Ошибка парсинга JSON: ${e.message}")
+        null
+    } catch (e: Exception) {
+        Log.e("JSON", "Общая ошибка: ${e.message}")
         null
     }
 }
@@ -35,11 +44,24 @@ fun loadFromFile(context: Context): User? {
             val json = inputStream.readBytes().toString(Charsets.UTF_8)
             loadUserFromJson(json)
         }
-    } catch (e: FileNotFoundException) {
-        null // Файл не найден — значит, пользователь не создан
+    }  catch (e: Exception) {
+        // Логируем, но не выбрасываем дальше
+        if (e.toString().contains("MiniCardActiveConfig")) {
+            // Это системная ошибка Xiaomi, игнорируем
+            null
+        } else  if (e is FileNotFoundException) {
+            null
+        } else {
+            Toast.makeText(context, e.toString(), Toast.LENGTH_SHORT).show()
+            null
+        }
+            // Другие ошибки
+            null
 
     }
 }
 
 
 
+/*
+(e: FileNotFoundException)*/

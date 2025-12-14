@@ -91,26 +91,29 @@ class MainActivity : AppCompatActivity() {
 
     // Функция для получения остатка на конкретный месяц
     private fun getBalanceForMonth(user: User, targetMonth: User.MonthAndYear): Int {
+        // ВАЖНО: Проверяем, что targetMonth не раньше startPeriod
+        if (targetMonth < user.startPeriod) {
+            return 0
+        }
+
         // Получаем список всех месяцев от startPeriod до targetMonth
         val allMonths = user.startPeriod.getMonthsBetween(user.startPeriod, targetMonth)
 
-        var totalBalance = 0
-
         // 1. Суммируем все поступления до targetMonth включительно
         val cashUntilMonth = user.listCash.filter { cash ->
-            cash.data.year < targetMonth.year ||
-                    (cash.data.year == targetMonth.year && cash.data.month <= targetMonth.month)
+            val cashMonth = User.MonthAndYear(cash.data.month, cash.data.year)
+            cashMonth <= targetMonth
         }
         val totalIncome = cashUntilMonth.sumOf { it.sum }
 
-        // 2. Вычитаем зарплаты за все месяцы до targetMonth включительно
+        // 2. Вычисляем общую сумму зарплат за все месяцы
+        var totalSalary = 0
         for (month in allMonths) {
-            val monthSalary = getSalaryForMonth(user, month)
-            totalBalance += totalIncome // добавляем доход
-            totalBalance -= monthSalary // вычитаем зарплату за месяц
+            totalSalary += getSalaryForMonth(user, month)
         }
 
-        return totalBalance
+        // 3. Остаток = общий доход - общие зарплаты
+        return totalIncome - totalSalary
     }
 
     // Функция для получения иконки проверки
