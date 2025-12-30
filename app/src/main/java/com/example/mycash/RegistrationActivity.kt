@@ -27,6 +27,7 @@ class RegistrationActivity : AppCompatActivity() {
         }
 
         binding.iconSelection.root.visibility = View.GONE
+        binding.creatingAnAccountScroll.root.visibility = View.GONE
         binding.creatingAnAccount.logoProfile.setOnClickListener {
             selectingProfileIcon(this.binding)
         } //Выбор иконки профиля
@@ -41,6 +42,15 @@ class RegistrationActivity : AppCompatActivity() {
                 toMainActivity()
             } else
                 Toast.makeText(this, "Ошибка регистрации", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.creatingAnAccount.registrationButton2.setOnClickListener {
+            binding.creatingAnAccount.root.visibility = View.GONE
+            binding.creatingAnAccountScroll.root.visibility = View.VISIBLE
+            binding.creatingAnAccountScroll.logoProfile.setOnClickListener {
+                selectingProfileIcon(this.binding)
+            }
+
         }
 
     }

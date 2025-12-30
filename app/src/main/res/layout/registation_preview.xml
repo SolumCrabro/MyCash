@@ -25,7 +25,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="24dp"
         android:layout_marginBottom="8dp"
-        app:cardBackgroundColor="?android:attr/windowSplashScreenBackground"
+        app:cardBackgroundColor="#00FFFFFF"
         app:cardCornerRadius="0dp"
         app:cardElevation="0dp"
         app:cardPreventCornerOverlap="false"
@@ -239,15 +239,14 @@
                             android:gravity="center"
                             android:hint="Зарплата"
                             android:inputType="number"
+                            android:text=""
                             android:textColorHint="#9A9E9A"
-                            android:textSize="24sp"
-                            android:text=""/>
+                            android:textSize="24sp" />
 
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/divider_ignite_50" />
-
 
 
                     </LinearLayout>
@@ -262,11 +261,21 @@
                     app:cardPreventCornerOverlap="false">
 
                     <Button
+                        android:id="@+id/registrationButton2"
+                        android:layout_width="80dp"
+                        android:layout_height="match_parent"
+                        android:backgroundTint="@color/fon_button2"
+                        android:text="2"
+                        app:cornerRadius="10dp"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"/>
+
+                    <Button
                         android:id="@+id/registrationButton"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_marginStart="50dp"
-                        android:layout_marginEnd="50dp"
+                        android:layout_marginStart="80dp"
                         android:backgroundTint="@color/fon_button"
                         android:checkable="true"
                         android:text="РЕГИСТРАЦИЯ"
@@ -277,14 +286,12 @@
                         app:cornerRadius="10dp" />
 
 
-
                 </androidx.cardview.widget.CardView>
 
                 <TextView
                     android:id="@+id/info"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    />
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
         </ScrollView>

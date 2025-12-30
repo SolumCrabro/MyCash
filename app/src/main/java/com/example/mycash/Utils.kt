@@ -36,6 +36,7 @@ fun selectingProfileIcon(binding: ActivityRegistrationBinding) {
     binding.apply {
 
         creatingAnAccount.root.visibility = View.GONE
+        creatingAnAccountScroll.root.visibility = View.GONE
         iconSelection.root.visibility = View.VISIBLE
 
 
