@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/cardView5"
         android:layout_width="0dp"
         android:layout_height="100dp"
         android:layout_marginBottom="24dp"
         app:cardBackgroundColor="@color/cardview_shadow_start_color"
         app:layout_constraintBottom_toTopOf="@+id/cardView3"
         app:layout_constraintEnd_toEndOf="@+id/adUppButton"
-        app:layout_constraintStart_toStartOf="@+id/adUppButton" >
+        app:layout_constraintStart_toStartOf="@+id/adUppButton">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -22,24 +24,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="2"
-                app:cardBackgroundColor="@color/cardview_shadow_end_color" >
+                app:cardBackgroundColor="@color/cardview_shadow_end_color">
 
                 <TextView
                     android:id="@+id/textView13"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:gravity="center"
                     android:text="Информация о повышении:"
                     android:textColor="#E2E2E2"
-                    android:textStyle="bold"
                     android:textSize="16dp"
-                    android:gravity="center"/>
+                    android:textStyle="bold" />
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="3"
-                app:cardBackgroundColor="@color/cardview_shadow_end_color" >
+                app:cardBackgroundColor="@color/cardview_shadow_end_color">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -51,22 +53,22 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
+                        android:gravity="center"
                         android:text="Год повышения:"
                         android:textColor="#E2E2E2"
-                        android:textStyle="bold"
                         android:textSize="16dp"
-                        android:gravity="center"/>
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/yearUppTextView"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
+                        android:gravity="center"
                         android:text=""
                         android:textColor="#E2E2E2"
-                        android:textStyle="bold"
                         android:textSize="16dp"
-                        android:gravity="center"/>
+                        android:textStyle="bold" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -74,7 +76,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="3"
-                app:cardBackgroundColor="@color/cardview_shadow_end_color" >
+                app:cardBackgroundColor="@color/cardview_shadow_end_color">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -261,13 +263,13 @@
                                 android:layout_height="match_parent"
                                 android:layout_weight="0.20"
                                 android:gravity="center"
-                                android:text="Прошлый год"
+                                android:text="Текущий год"
                                 android:textColor="#E2E2E2"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
 
                             <RadioButton
-                                android:id="@+id/radioButtonProshliyYearUpp"
+                                android:id="@+id/radioButtonTekuschiyYearUpp"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_weight="0.80" />
@@ -293,13 +295,13 @@
                                 android:layout_height="match_parent"
                                 android:layout_weight="0.20"
                                 android:gravity="center"
-                                android:text="Текущий год"
+                                android:text="Будующий год"
                                 android:textColor="#E2E2E2"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
 
                             <RadioButton
-                                android:id="@+id/radioButtonTekuschiyYearUpp"
+                                android:id="@+id/radioButtonBuduyshiyYearUpp"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_weight="0.80"
@@ -417,6 +419,41 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="24dp"
+        android:background="@color/cardview_shadow_end_color"
+        app:cardBackgroundColor="@color/cardview_shadow_end_color"
+        app:layout_constraintBottom_toTopOf="@+id/cardView5"
+        app:layout_constraintEnd_toEndOf="@+id/cardView5"
+        app:layout_constraintStart_toStartOf="@+id/cardView5"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/uppTextViewInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="5dp"
+                    android:text=""
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </ScrollView>
     </androidx.cardview.widget.CardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,101 +1,67 @@
 package com.example.mycash
 
 import android.content.Context
-import com.google.gson.reflect.TypeToken
+import android.util.Log
+import android.widget.Toast
 import com.google.gson.Gson
-import java.io.File
-import java.io.IOException
+import com.google.gson.GsonBuilder
+import com.google.gson.JsonSyntaxException
+import java.io.FileNotFoundException
 
-class ListDataManager(private val context: Context) {
-    private val gson = Gson()
-    private val listCash = "cashs.json"
+fun saveUserToJson(user: User): String {
+    val gson = Gson()
+    return gson.toJson(user)
+}
 
-    private val refreshCash = "refreshCash.json"
-    private val uppCash = "uppCash.json"
-
-
-    fun saveCashs(itemListCash: List<Cash>) {
-        try {
-            val file = File(context.filesDir, listCash)
-            file.writeText(gson.toJson(itemListCash))
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-    }
-
-    fun saveRefreshCash(itemRefreshCash: RefreshCash) {
-        try {
-            val file = File(context.filesDir, refreshCash)
-            file.writeText(gson.toJson(itemRefreshCash))
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-    }
-
-
-    fun saveUppCashs(itemUppCash: UppCash) {
-        try {
-            val file = File(context.filesDir, uppCash)
-            file.writeText(gson.toJson(itemUppCash))
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-    } //Обновление списка
-
-    fun loadCashs(): List<Cash> {
-        return try {
-            val file = File(context.filesDir, listCash)
-            if (file.exists()) {
-                val jsonString = file.readText()
-                val type = object : TypeToken<List<Cash>>() {}.type
-
-                gson.fromJson<List<Cash>>(jsonString, type) ?: emptyList()
-            } else {
-                emptyList()
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            emptyList()
-        }
-    } //Загрузка
-
-    fun loadRefreshCash(): RefreshCash {
-        //Загрузка refreshCash
-        return try {
-            val file = File(context.filesDir, refreshCash)
-            if (file.exists()) {
-                val jsonString = file.readText()
-                gson.fromJson(jsonString, RefreshCash::class.java) ?: RefreshCash(
-                    Data(0, 0, 0),
-                    "",
-                    0
-                )
-            } else {
-                RefreshCash(Data(0, 0, 0), "", 0)
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            RefreshCash(Data(0, 0, 0), "", 0)
-        }
-    }
-
-    fun loadUppCashs(): UppCash {
-        //Загрузка uppCash
-        return try {
-            val file = File(context.filesDir, uppCash)
-            if (file.exists()) {
-                val jsonString = file.readText()
-                gson.fromJson(jsonString, UppCash::class.java) ?: UppCash(
-                    0,
-                    "",
-                    0
-                )
-            } else {
-                UppCash(0, "", 0)
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            UppCash(0, "", 0)
-        }
+// Сохранение в файл (например, во внутреннее хранилище)
+fun saveToFile(context: Context, user: User) {
+    val json = saveUserToJson(user)
+    context.openFileOutput("user_data.json", Context.MODE_PRIVATE).use {
+        it.write(json.toByteArray())
     }
 }
+
+fun loadUserFromJson(json: String): User? {
+    return try {
+        // Создаем Gson с безопасной конфигурацией
+        val gson = GsonBuilder()
+            .setLenient() // Более лояльный парсинг
+            .create()
+        gson.fromJson(json, User::class.java)
+    } catch (e: JsonSyntaxException) {
+        Log.e("JSON", "Ошибка парсинга JSON: ${e.message}")
+        null
+    } catch (e: Exception) {
+        Log.e("JSON", "Общая ошибка: ${e.message}")
+        null
+    }
+}
+
+// Загрузка из файла
+fun loadFromFile(context: Context): User? {
+    return try {
+        context.openFileInput("user_data.json").use { inputStream ->
+            val json = inputStream.readBytes().toString(Charsets.UTF_8)
+            loadUserFromJson(json)
+        }
+    }  catch (e: Exception) {
+        // Логируем, но не выбрасываем дальше
+        if (e.toString().contains("MiniCardActiveConfig")) {
+            // Это системная ошибка Xiaomi, игнорируем
+            null
+        } else  if (e is FileNotFoundException) {
+            null
+        } else {
+            Toast.makeText(context, e.toString(), Toast.LENGTH_SHORT).show()
+            null
+        }
+            // Другие ошибки
+            null
+
+    }
+}
+
+
+
+/*
+(e: FileNotFoundException)*/

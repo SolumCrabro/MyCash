@@ -21,6 +21,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.example.mycash.databinding.ActivityAddBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.SimpleDateFormat
@@ -30,10 +32,6 @@ import java.util.Locale
 
 class AddActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddBinding
-    val listCash = mutableListOf<Cash>()
-    var refreshCash: RefreshCash? = null
-    var uppCash: UppCash? = null
-    private lateinit var listManager: ListDataManager
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -41,16 +39,15 @@ class AddActivity : AppCompatActivity() {
         setContentView(binding.root)
 
 
-        /*ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
-        }*/
-        listManager = ListDataManager(this)
-        val loadListCasch = listManager.loadCashs()
-        refreshCash = listManager.loadRefreshCash()
-        uppCash = listManager.loadUppCashs()
-        listCash.addAll(loadListCasch)
+        }
+
+        val user = loadFromFile(this)
+        binding.profileInclude.nameProfileTextView.text = user?.nameUser
+        user?.avatar?.let { binding.profileInclude.logoProfileImageView.setImageResource(it) }
 
 
 
@@ -72,13 +69,16 @@ class AddActivity : AppCompatActivity() {
             binding.apply {
                 addBCardViewClick()
                 backClick()
-                add.calendarView.setOnDateChangeListener { view, year, month, dayOfMonth ->
-                    val yearInt = year
-                    val montInt = month + 1
-                    val dayInt = dayOfMonth
-
-                    add.textView2.text = "${dayInt}.${montInt}.${yearInt}"
+                add.calendarAddCardView.setOnClickListener {
+                    showDatePicker(add.textView2, this@AddActivity)
                 }
+                /* add.calendarView.setOnDateChangeListener { view, year, month, dayOfMonth ->
+                     val yearInt = year
+                     val montInt = month + 1
+                     val dayInt = dayOfMonth
+
+                     add.textView2.text = "${dayInt}.${montInt}.${yearInt}"
+                 }*/
                 binding.add.switchKarta.setOnClickListener {
                     if (binding.add.switchKarta.isChecked)
                         binding.add.switchKarta.trackTintList = ColorStateList.valueOf(Color.GREEN)
@@ -90,21 +90,22 @@ class AddActivity : AppCompatActivity() {
                 binding.add.adCashButton.setOnClickListener {
                     if (binding.add.addCashTextView.text.isNotEmpty() && binding.add.textView2.text.isNotEmpty()) {
 
-                        //showMaterialAlertDialog(it.context)
+                        // Действие при ножаттии на кнопку добавить средства
 
                         showMaterialAlertDialog(
+                            user,
                             context = it.context,
                             onCashAdded = { cash ->
                                 // Обрабатываем созданный объект Cash
 
-                                listCash.add(cash)
-                                listManager.saveCashs(listCash)
+                                user?.listCash?.add(cash)
+                                user?.let { it1 -> saveToFile(it.context, it1) }
 
                                 logTransaction(cash) //Для ресйклер вю !!!
-                                binding.textViewAddProverka.setText(listCash.size.toString())
+
                                 showCustomToastStandard(
                                     it.context,
-                                    "${listCash.size.toString()}",
+                                    " Средства добавлены! (${user?.listCash?.size.toString()})",
                                     R.drawable.ringing32
                                 )
                             },
@@ -112,7 +113,7 @@ class AddActivity : AppCompatActivity() {
                                 // Действия при отмене
                                 showCustomToastStandard(
                                     context = it.context,
-                                    "Отмена",
+                                    "  Отмена",
                                     R.drawable.warning32
                                 )
                             }
@@ -121,7 +122,7 @@ class AddActivity : AppCompatActivity() {
                     } else {
                         showCustomToastStandard(
                             context = it.context,
-                            "Введены не все данные!",
+                            "  Введены не все данные!",
                             R.drawable.negative32
                         )
 
@@ -131,7 +132,7 @@ class AddActivity : AppCompatActivity() {
 
 
                 binding.add.addCashTextView.text.clear()
-                binding.textViewAddProverka.text = listCash.size.toString()
+                binding.add.textView2.setText("")
 
 
             }
@@ -139,16 +140,14 @@ class AddActivity : AppCompatActivity() {
 
         binding.vvodPreview.uppBcardView.setOnClickListener {
             binding.apply {
-                uppBcardViewClick()
+                uppBcardViewClick(user, this@AddActivity)
 
             }
         } // Увеличение зп
 
         binding.vvodPreview.refreshBcardView.setOnClickListener() {
             binding.apply {
-                refreshBcardViewClick()
-                textViewAddProverka.text =
-                    "${refreshCash?.date?.dayOfMonth}.${refreshCash?.month}.${refreshCash?.year}"
+                refreshBcardViewClick(user, this@AddActivity)
 
 
             }
@@ -156,18 +155,18 @@ class AddActivity : AppCompatActivity() {
 
 
         binding.homeButton.setOnClickListener {
-            openMainActivity(listCash)
+            openMainActivity()
 
         }  // Главная кнопка
 
 
         binding.spisokButton.setOnClickListener {
-            openSpisokActivity(listCash)
+            openSpisokActivity()
 
         }  // Кнопка список транзакций
 
-    }
 
+    }
 
     fun addBCardViewClick() {     // Введение средств
         backClick()
@@ -177,12 +176,13 @@ class AddActivity : AppCompatActivity() {
             upp.root.visibility = View.GONE
             add.root.visibility = View.VISIBLE
             back.root.visibility = View.VISIBLE
+            add.calendarView.visibility = View.GONE
             textViewLogo.text = "ДОБАВЛЕНИЕ СРЕДСТВ"
         }
 
     }
 
-    fun uppBcardViewClick() {   //Увеличение зп
+    fun uppBcardViewClick(user: User?, context: Context) {   //Увеличение зп
         backClick()
 
         binding.apply {
@@ -193,23 +193,28 @@ class AddActivity : AppCompatActivity() {
             back.root.visibility = View.VISIBLE
 
             textViewLogo.text = "Увеличение ЗП"
+            /*var uppInfo = user?.let { salaryChangeToUppSalaryInfo(it.salaryChanges) }
+                        uppInfo?.let { upp.uppTextViewInfo.text = it.joinToString(separator = "\n") }*/
+            var uppInfo = user?.let { listToStringUpp(it.salaryChanges) }
+            upp.uppTextViewInfo.text = uppInfo
 
-            textViewAddProverka.text =
-                "${uppCash?.year.toString()}.${uppCash?.month}.${uppCash?.summ.toString()}"
+
             setupMaterialDropdownUpp()
-            upp.radioButtonProshliyYearUpp.setOnClickListener {
-                upp.radioButtonProshliyYearUpp.isChecked
+            upp.radioButtonBuduyshiyYearUpp.setOnClickListener {
+                upp.radioButtonBuduyshiyYearUpp.isChecked
                 upp.radioButtonTekuschiyYearUpp.isChecked = false
                 upp.yearUppTextView.text = whatYearRadioButtonUpp().toString()
             }
             upp.radioButtonTekuschiyYearUpp.setOnClickListener {
                 upp.radioButtonTekuschiyYearUpp.isChecked
-                upp.radioButtonProshliyYearUpp.isChecked = false
+                upp.radioButtonBuduyshiyYearUpp.isChecked = false
                 upp.yearUppTextView.text = whatYearRadioButtonUpp().toString()
             }
             upp.newSalaryEditTextNumber.addTextChangedListener(object : TextWatcher {
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+
                     upp.newSalaryUppTextView.text = s
+
                 }
 
                 override fun beforeTextChanged(
@@ -223,6 +228,7 @@ class AddActivity : AppCompatActivity() {
                 override fun afterTextChanged(s: Editable?) {}
             }
             )
+
             upp.newSalaryEditTextNumber.setOnEditorActionListener { _, actionId, event ->  //Скрытие клавиатуры
                 if (actionId == EditorInfo.IME_ACTION_DONE ||
                     actionId == EditorInfo.IME_ACTION_SEARCH ||
@@ -233,9 +239,7 @@ class AddActivity : AppCompatActivity() {
                     // Скрываем клавиатуру
                     hideKeyboard()
 
-                    // Дополнительно: можно выполнить какие-то действия с введённым текстом
-                    val enteredText = upp.newSalaryEditTextNumber.text.toString()
-                    // Например, сохранить данные или выполнить валидацию
+
 
                     true // Событие обработано
                 } else {
@@ -243,40 +247,57 @@ class AddActivity : AppCompatActivity() {
                 }
             }
 
+
             upp.adUppButton.setOnClickListener {
+                var count = 0
+                val user = user
                 if (upp.monthUppTextView.text.isNotEmpty() &&
                     upp.yearUppTextView.text.isNotEmpty() &&
-                    upp.newSalaryUppTextView.text.isNotEmpty()
+                    upp.newSalaryUppTextView.text.isNotEmpty() &&
+                    user != null
                 ) {
-                    val newSumm = upp.newSalaryUppTextView.text.toString().toInt()
+
+                    val newSum = upp.newSalaryUppTextView.text.toString().toInt()
                     val newYear = upp.yearUppTextView.text.toString().toInt()
-
-                    val uppCash = UppCash(
-                        newSumm,
-                        upp.monthUppTextView.text.toString(),
-                        newYear
+                    val newMonth = monthStringToInt(
+                        upp.monthUppTextView.text.toString()
                     )
-                    listManager.saveUppCashs(uppCash)
+                    val data = getNowDate()
 
-                    textViewAddProverka.text =
-                        "${uppCash.year.toString()}.${uppCash.month}.${uppCash.summ.toString()}"
-                    showCustomToastStandard(
-                        context = it.context,
-                        message = "Увеличение ЗП выполнено",
-                        iconRes = R.drawable.check32
-                    )
 
-                } else
-                    showCustomToastStandard(
-                        context = it.context,
-                        message = "Не все поля заполнены",
-                        iconRes = R.drawable.negative32
-                    )
+                    if (newMonth != 0) {
+
+                        val periodSalaryChange = User.MonthAndYear(newMonth, newYear)
+                        val salaryChanges =
+                            User.SalaryChange(newSum, periodSalaryChange, data)
+                        user.salaryChanges.add(salaryChanges)
+                        count = user.salaryChanges.size
+                        user.countSalaryChange = count
+                        saveToFile(context, user)
+
+                        uppInfo = listToStringUpp(user.salaryChanges)
+                        upp.uppTextViewInfo.text = uppInfo
+                        upp.newSalaryEditTextNumber.text.clear()
+
+                        showCustomToastStandard(
+                            context = it.context,
+                            message = "Увеличение ЗП выполнено",
+                            iconRes = R.drawable.check32
+                        )
+                    } else
+                        showCustomToastStandard(
+                            context = it.context,
+                            message = "Не все поля заполнены",
+                            iconRes = R.drawable.negative32
+                        )
+
+                }
             }
         }
-    }
+    }// Увеличение зп
 
-    fun refreshBcardViewClick() {   //Сверка зп
+
+    fun refreshBcardViewClick(user: User?, context: Context) {   //Сверка зп
         backClick()
         binding.apply {
             vvodPreview.root.visibility = View.GONE
@@ -284,19 +305,24 @@ class AddActivity : AppCompatActivity() {
             upp.root.visibility = View.GONE
             add.root.visibility = View.GONE
             back.root.visibility = View.VISIBLE
+            refresh.calendarView.visibility = View.GONE
             textViewLogo.text = "СВЕРКА ЗП"
-
+            var refteshInfo = user?.let { listToStringRefresh(it.revisions) }
+            refresh.refreshInfoTextView.text = refteshInfo
 
 
             setupMaterialDropdownRefresh()
 
-            refresh.calendarView.setOnDateChangeListener { view, year, month, dayOfMonth ->
-                val yearInt = year
-                val montInt = month + 1
-                val dayInt = dayOfMonth
-
-                refresh.dateRefreshTextView.text = "${dayInt}.${montInt}.${yearInt}"
+            refresh.calendarCardView.setOnClickListener {
+                showDatePicker(refresh.dateRefreshTextView, this@AddActivity)
             }
+            /* refresh.calendarView.setOnDateChangeListener { view, year, month, dayOfMonth ->
+                 val yearInt = year
+                 val montInt = month + 1
+                 val dayInt = dayOfMonth
+
+                 refresh.dateRefreshTextView.text = "${dayInt}.${montInt}.${yearInt}"
+             }*/
             refresh.radioButtonProshliyYear.setOnClickListener {
                 refresh.radioButtonProshliyYear.isChecked
                 refresh.radioButtonTekuschiyYear.isChecked = false
@@ -310,32 +336,44 @@ class AddActivity : AppCompatActivity() {
 
 
             refresh.adRefreshButton.setOnClickListener {
+                var count = 0
+                val user = user
                 if (refresh.dateRefreshTextView.text.isNotEmpty() &&
                     refresh.monthRefreshTextView.text.isNotEmpty() &&
-                    refresh.yearRefreshTextView.text.isNotEmpty()
+                    refresh.yearRefreshTextView.text.isNotEmpty() &&
+                    user != null
                 ) {
-                    val refreshCash = RefreshCash(
-                        textToData(refresh.dateRefreshTextView.text.toString()),
-                        refresh.monthRefreshTextView.text.toString(),
-                        whatYearRadioButtonRefresh()
-                    )
-                    listManager.saveRefreshCash(refreshCash)
+                    val newData: User.Data = textToData(refresh.dateRefreshTextView.text.toString())
+                    val newMonth = monthStringToInt(refresh.monthRefreshTextView.text.toString())
+                    val newYear = refresh.yearRefreshTextView.text.toString().toInt()
 
-                    textViewAddProverka.text =
-                        "${refreshCash?.date?.dayOfMonth}.${refreshCash?.month}.${refreshCash?.year}"
-                    showCustomToastStandard(
-                        context = it.context,
-                        message = "Сверка выполнена",
-                        iconRes = R.drawable.check32
-                    )
+                    if (newMonth != 0) {
+                        val periodRevision = User.MonthAndYear(newMonth, newYear)
+                        val revision =
+                            User.Revision(newData, periodRevision)
+                        user.revisions.add(revision)
+                        count = user.revisions.size
+                        user.countRevisions = count
+                        saveToFile(context, user)
 
-                } else
-                    showCustomToastStandard(
-                        context = it.context,
-                        message = "Не все поля заполнены",
-                        iconRes = R.drawable.negative32
-                    )
+                        refresh.refreshInfoTextView.text = listToStringRefresh(user.revisions)
 
+
+                        showCustomToastStandard(
+                            context = it.context,
+                            message = "Сверка выполнена",
+                            iconRes = R.drawable.check32
+                        )
+
+                    } else
+                        showCustomToastStandard(
+                            context = it.context,
+                            message = "Не все поля заполнены",
+                            iconRes = R.drawable.negative32
+                        )
+
+
+                }
 
             }
 
@@ -343,10 +381,10 @@ class AddActivity : AppCompatActivity() {
         }
 
 
-    }// Закончили функцию сверки c  сохранениe данных сверки
+    }// Сверка зп
 
 
-    fun logTransaction(cash: Cash) {
+    fun logTransaction(cash: User.Cash) {
         Log.d(
             "TRANSACTION", """
         Новая транзакция:
@@ -359,21 +397,22 @@ class AddActivity : AppCompatActivity() {
     }
 
 
-    fun listCashToString(list: List<Cash>): String {
-        val lisrSum = list[0].sum.toString()
-        val listCard = if (list[0].card) "Карта" else "Наличка"
+    fun listCashToString(user: User): String {
+        val lisrSum = user.listCash[0].sum.toString()
+        val listCard = if (user.listCash[0].card) "Карта" else "Наличка"
         val listData = buildString {
-            append(list[0].data.dayOfMonth.toString())
-            append(list[0].data.month.toString())
-            append(list[0].data.year.toString())
+            append(user.listCash[0].data.dayOfMonth.toString())
+            append(user.listCash[0].data.month.toString())
+            append(user.listCash[0].data.year.toString())
         }
         return "${lisrSum},${listCard}, ${listData}"
     }
 
 
     fun showMaterialAlertDialog(
+        user: User?,
         context: Context,
-        onCashAdded: (Cash) -> Unit,
+        onCashAdded: (User.Cash) -> Unit,
         onDialogCancelled: () -> Unit = {}
     ) {
         val data = textToData(binding.add.textView2.text.toString())
@@ -390,7 +429,7 @@ class AddActivity : AppCompatActivity() {
             .setIcon(R.drawable.ringing32)
             .setPositiveButton("Добавить") { dialog, which ->
                 val cachAddInt = cashAddString.toInt()
-                val cash = Cash(cachAddInt, card, data)
+                val cash = User.Cash(cachAddInt, card, data)
 
                 onCashAdded(cash) // Передаем созданный объект через callback
 
@@ -408,16 +447,6 @@ class AddActivity : AppCompatActivity() {
             .show()
     }
 
-
-    fun textToData(text: String): Data {
-        val data = text.split('.')
-        val day = data[0].toInt()
-        val month = data[1].toInt()
-        val year = data[2].toInt()
-
-        val result = Data(year, month, day)
-        return result
-    } // Преобразует текст в дату
 
     fun showCustomToastStandard(context: Context, message: String, iconRes: Int) {
         // Создаем кастомный view, похожий на стандартный Toast
@@ -448,22 +477,13 @@ class AddActivity : AppCompatActivity() {
         toast.show()
     } // Тост
 
-    private fun openSpisokActivity(listCash: List<Cash>) {
-        listManager.saveCashs(listCash)
-        val intent = Intent(this, SpisokActivity::class.java).apply {
-            putExtra("CASH_LIST", ArrayList<Cash>(listCash))
-            putExtra("REFRESH_CASH", refreshCash)
-
-        }
+    private fun openSpisokActivity() {
+        val intent = Intent(this, SpisokActivity::class.java).apply {}
         startActivity(intent)
     }
 
-    private fun openMainActivity(listCash: List<Cash>) {
-        listManager.saveCashs(listCash)
-        val intent = Intent(this, MainActivity::class.java).apply {
-            putExtra("CASH_LIST", ArrayList<Cash>(listCash))
-            putExtra("REFRESH_CASH", refreshCash)
-        }
+    private fun openMainActivity() {
+        val intent = Intent(this, MainActivity::class.java).apply {}
         startActivity(intent)
     }
 
@@ -503,9 +523,10 @@ class AddActivity : AppCompatActivity() {
         }
     }
 
-    fun whatYearRadioButtonRefresh(): Int {
+    private fun whatYearRadioButtonRefresh(): Int {
         var year = 0
-        val data = getNowDate()
+        val data: User.Data = getNowDate()
+
 
         if (binding.refresh.radioButtonProshliyYear.isChecked)
             year = data.year - 1
@@ -516,16 +537,16 @@ class AddActivity : AppCompatActivity() {
 
     fun whatYearRadioButtonUpp(): Int {
         var year = 0
-        val data = getNowDate()
+        val data: User.Data = getNowDate()
 
-        if (binding.upp.radioButtonProshliyYearUpp.isChecked)
-            year = data.year - 1
+        if (binding.upp.radioButtonBuduyshiyYearUpp.isChecked)
+            year = data.year + 1
         else if (binding.upp.radioButtonTekuschiyYearUpp.isChecked)
             year = data.year
         return year
     }
 
-    fun getNowDate(): Data {
+    fun getNowDate(): User.Data {
         val now = Date()
         val formatter = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
         val dateString = formatter.format(now)
@@ -533,7 +554,7 @@ class AddActivity : AppCompatActivity() {
         val day = parts[0].toInt()
         val month = parts[1].toInt()
         val year = parts[2].toInt()
-        return Data(year, month, day)
+        return User.Data(year, month, day)
     } //Определяет текущую дату
 
     fun backClick() {

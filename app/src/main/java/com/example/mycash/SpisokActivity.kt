@@ -8,15 +8,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.mycash.databinding.ActivitySpisokBinding
 
 class SpisokActivity : AppCompatActivity() {
 
     lateinit var binding: ActivitySpisokBinding
     private val spisokAdapter = SpisokAdapter()
-    private lateinit var listManager :ListDataManager
-    val  listCash = mutableListOf<Cash>()
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,54 +26,58 @@ class SpisokActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        listManager = ListDataManager (this)
-        val loadList = listManager.loadCashs()
-        listCash.addAll(loadList)
-        initRecyclerViewSpisok()
-val startDataSalary: Data? = intent.getParcelableExtra("dataVerification",Data::class.java)
+        val user = loadFromFile(this)
+
+        user?.listCash?.let { initRecyclerViewSpisok(it) }
+
+        binding.profileIncludeSpisok.nameProfileTextView.text = user?.nameUser
+        user?.let { binding.profileIncludeSpisok.logoProfileImageView.setImageResource(it.avatar) }
 
 
 
-binding.apply {
-    fullCashTextView.text = listCash.sumOf { it.sum }.toString() + " $"
-    dataVerificationTextView.text = if (startDataSalary != null) {
-        "${startDataSalary.dayOfMonth}.${startDataSalary.month}.${startDataSalary.year}"
-    } else {
-        "Дата не указана"
-    }
-mountSalaryTextView.text = startDataSalary?.whatMouth() ?: "Месяц не указан"
 
-}
+        binding.apply {
+            fullCashTextView.text = user?.listCash?.sumOf { it.sum }.toString() + " $"
+            dataVerificationTextView.text = if (user?.revisions.isNullOrEmpty()) {
+                "Дата не указана"
+            } else {
+                "${user.revisions.last().date.dayOfMonth}.${user.revisions.last().date.month}.${user.revisions.last().date.year}"
+            }
+            mountSalaryTextView.text = if (user?.revisions.isNullOrEmpty())
+                "Месяц не указан"
+            else
+                user.revisions.last().periodRevision.whatMouth()
+
+        }
 
 
-binding.textViewSpisokProverka.text = listCash.size.toString()
+        /*binding.textViewSpisokProverka.text = listCash.size.toString()*/
 
         binding.homeButton.setOnClickListener {
-            listManager.saveCashs(listCash)
             val intent = android.content.Intent(this, MainActivity::class.java)
             startActivity(intent)
         }
 
 
         binding.addButton.setOnClickListener {
-            listManager.saveCashs(listCash)
             val intent = android.content.Intent(this, AddActivity::class.java)
             startActivity(intent)
         }
 
 
     }
-private fun initRecyclerViewSpisok() {
-    binding.apply {
-        recyclerViewSpisok.layoutManager = LinearLayoutManager(this@SpisokActivity)
-        recyclerViewSpisok.adapter = spisokAdapter
-        spisokAdapter.listCash.addAll(listCash)
-        spisokAdapter.notifyDataSetChanged()
-        if (listCash.isNotEmpty()) {
-            recyclerViewSpisok.scrollToPosition(listCash.size - 1) // Прокручиваем к последнему элементу
+
+    private fun initRecyclerViewSpisok(listCash: List<User.Cash>) {
+        binding.apply {
+            recyclerViewSpisok.layoutManager = LinearLayoutManager(this@SpisokActivity)
+            recyclerViewSpisok.adapter = spisokAdapter
+            spisokAdapter.listCash.addAll(listCash)
+            spisokAdapter.notifyDataSetChanged()
+            if (listCash.isNotEmpty()) {
+                recyclerViewSpisok.scrollToPosition(listCash.size - 1) // Прокручиваем к последнему элементу
+            }
         }
     }
-}
 }
 
 

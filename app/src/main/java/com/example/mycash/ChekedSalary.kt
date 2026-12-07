@@ -12,6 +12,7 @@ import kotlinx.coroutines.NonDisposableHandle.parent
 import java.time.Month
 import androidx.core.content.ContextCompat
 
+/*
 class ChekedSalaryTable (val listCash: List<Cash>,val salaryMonth: Int,var dateOfVerification: Data, val currentDate: Data, val context: Context){
     private var fullcash = 0
 
@@ -115,7 +116,9 @@ class ChekedSalaryTable (val listCash: List<Cash>,val salaryMonth: Int,var dateO
         tablMountMinus3.text = currentDateMinus3.whatMouth()
             tablZarplataMinus3.text = "${salaryMonth}$"
             tablOstatokMinus3.text = if (partCash + salaryMonth*3 > 0 || partCash + salaryMonth*3 == 0) {
-                "${/*partCash + salaryMonth*3*/salaryMonth}$"
+                "${*/
+/*partCash + salaryMonth*3*//*
+salaryMonth}$"
             } else {
                 "${partCash + salaryMonth*3}$"
             }
@@ -137,4 +140,4 @@ class ChekedSalaryTable (val listCash: List<Cash>,val salaryMonth: Int,var dateO
 
     }
 
-}
+}*/
